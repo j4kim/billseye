@@ -41,7 +41,7 @@ class InvoiceListLayout extends Table
 
             TD::make('subject', 'Subject')
                 ->filter(Input::make())
-                ->width('450px'),
+                ->width('350px'),
 
             TD::make('amount', 'Amount')
                 ->usingComponent(Currency::class, before: 'CHF', thousands_separator: ' ')
