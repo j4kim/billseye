@@ -8,8 +8,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class InvoiceItem extends Model
 {
-    protected $guarded = [];
-
     protected $touches = ['invoice'];
 
     public function invoice(): BelongsTo

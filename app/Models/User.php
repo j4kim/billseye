@@ -18,18 +18,6 @@ class User extends Authenticatable implements FilamentUser, HasTenants
     use HasFactory, Notifiable;
 
     /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
-     */
-    protected $fillable = [
-        'name',
-        'email',
-        'password',
-        'selected_account_id',
-    ];
-
-    /**
      * The attributes that should be hidden for serialization.
      *
      * @var list<string>

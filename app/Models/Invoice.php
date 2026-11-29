@@ -15,11 +15,6 @@ class Invoice extends Model
 {
     use HasFactory;
 
-    /**
-     * @var array
-     */
-    protected $guarded = [];
-
     protected function casts(): array
     {
         return [
