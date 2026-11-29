@@ -13,10 +13,10 @@ php artisan migrate --seed
 ## Run
 
 ```
-php artisan serve --port 6412
+php artisan serve
 ```
 
-Navigate to http://localhost:6412/.
+Navigate to http://localhost:8000/.
 
 Log in using `admin@billseye.ch` / `admin`.
 
