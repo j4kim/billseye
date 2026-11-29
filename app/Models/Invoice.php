@@ -20,15 +20,6 @@ class Invoice extends Model
 {
     use HasFactory, AsSource, Filterable;
 
-    protected static function booted(): void
-    {
-        if (App::runningInConsole()) return;
-        // Scope only invoices attached to accounts attached to the current user
-        static::addGlobalScope('selectedAccount', function (Builder $builder) {
-            $builder->where('account_id', session('account.selected.id'));
-        });
-    }
-
     /**
      * @var array
      */

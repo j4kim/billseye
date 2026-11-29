@@ -37,15 +37,6 @@ class Account extends Model
         return $this->belongsToMany(User::class)->withTimestamps();
     }
 
-    protected static function booted(): void
-    {
-        if (App::runningInConsole()) return;
-        // Scope only accounts attached to the current user
-        static::addGlobalScope('mine', function (Builder $builder) {
-            $builder->whereIn('id', session('account.ids') ?? []);
-        });
-    }
-
     public function isSelected(): bool
     {
         return $this->id === session('account.selected.id');

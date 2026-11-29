@@ -15,15 +15,6 @@ class Customer extends Model
 {
     use HasFactory, AsSource, Filterable;
 
-    protected static function booted(): void
-    {
-        if (App::runningInConsole()) return;
-        // Scope only customers attached to accounts attached to the current user
-        static::addGlobalScope('selectedAccount', function (Builder $builder) {
-            $builder->where('account_id', session('account.selected.id'));
-        });
-    }
-
     public function invoices(): HasMany
     {
         return $this->hasMany(Invoice::class);
