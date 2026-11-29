@@ -4,47 +4,21 @@ namespace App\Models;
 
 use App\Enums\InvoiceState;
 use App\Tools\QrBillGenerator;
-use Illuminate\Contracts\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Support\Facades\App;
 use Illuminate\Support\Str;
-use Orchid\Filters\Filterable;
-use Orchid\Filters\Types\Like;
-use Orchid\Screen\AsSource;
 
 class Invoice extends Model
 {
-    use HasFactory, AsSource, Filterable;
+    use HasFactory;
 
     /**
      * @var array
      */
     protected $guarded = [];
-
-    /**
-     * Name of columns to which http sorting can be applied
-     *
-     * @var array
-     */
-    protected $allowedSorts = [
-        'id',
-        'date',
-        'amount',
-        'state',
-    ];
-
-    /**
-     * Name of columns to which http filter can be applied
-     *
-     * @var array
-     */
-    protected $allowedFilters = [
-        'subject' => Like::class,
-    ];
 
     protected function casts(): array
     {
