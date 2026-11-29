@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Pages\EditAccount;
 use App\Filament\Pages\RegisterAccount;
 use App\Models\Account;
 use Filament\Http\Middleware\Authenticate;
@@ -58,6 +59,7 @@ class AdminPanelProvider extends PanelProvider
                 Authenticate::class,
             ])
             ->tenant(Account::class)
-            ->tenantRegistration(RegisterAccount::class);
+            ->tenantRegistration(RegisterAccount::class)
+            ->tenantProfile(EditAccount::class);
     }
 }
