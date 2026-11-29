@@ -2,6 +2,7 @@
 
 namespace App\Orchid\Screens\Invoice;
 
+use App\Enums\InvoiceState;
 use App\Mail\InvoiceMail;
 use App\Orchid\Layouts\InvoiceTabMenu;
 use Illuminate\Http\Request;
@@ -114,7 +115,7 @@ class InvoiceEmailScreen extends InvoiceBaseScreen
         Alert::info('Email sent');
 
         $this->invoice->email_sent_at = now();
-        $this->invoice->state = 'Sent';
+        $this->invoice->state = InvoiceState::Sent;
         $this->invoice->save();
     }
 }

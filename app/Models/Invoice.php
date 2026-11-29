@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\InvoiceState;
 use App\Tools\QrBillGenerator;
 use Illuminate\Contracts\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -59,6 +60,7 @@ class Invoice extends Model
         return [
             'date' => 'date',
             'amount' => 'float',
+            'state' => InvoiceState::class,
         ];
     }
 

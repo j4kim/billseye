@@ -49,7 +49,7 @@ class InvoiceListLayout extends Table
 
             TD::make('state', 'State')
                 ->render(
-                    fn(Invoice $invoice) => ModalToggle::make($invoice->state)
+                    fn(Invoice $invoice) => ModalToggle::make($invoice->state->value)
                         ->modal('setStateModal')
                         ->modalTitle("Set state for invoice $invoice->id")
                         ->method('updateState')
@@ -57,7 +57,7 @@ class InvoiceListLayout extends Table
                             'invoice' => $invoice->id,
                         ])
                         ->addClass('rounded-pill text-white')
-                        ->addClass(match ($invoice->state) {
+                        ->addClass(match ($invoice->state->value) {
                             'Creating' => 'bg-secondary',
                             'Ready' => 'bg-warning',
                             'Sent' => 'bg-primary',

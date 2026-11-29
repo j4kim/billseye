@@ -92,14 +92,15 @@ class InvoiceDataScreen extends InvoiceBaseScreen
                     ->title('Footer'),
 
                 Group::make([
-                    Select::make('invoice.state')
-                        ->title('State')
-                        ->options([
-                            'Creating' => 'Creating',
-                            'Ready' => 'Ready',
-                            'Sent' => 'Sent',
-                            'Paid' => 'Paid'
-                        ]),
+                    // not working sinc state is casted as enum
+                    // Select::make('invoice.state')
+                    //     ->title('State')
+                    //     ->options([
+                    //         'Creating' => 'Creating',
+                    //         'Ready' => 'Ready',
+                    //         'Sent' => 'Sent',
+                    //         'Paid' => 'Paid'
+                    //     ]),
 
                     RadioButtons::make('invoice.layout')
                         ->title('Layout')
