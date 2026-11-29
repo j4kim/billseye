@@ -4,6 +4,7 @@ namespace App\Providers\Filament;
 
 use App\Filament\Pages\EditAccount;
 use App\Filament\Pages\RegisterAccount;
+use App\Http\Middleware\StoreLastUsedTenant;
 use App\Models\Account;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -60,6 +61,9 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->tenant(Account::class)
             ->tenantRegistration(RegisterAccount::class)
-            ->tenantProfile(EditAccount::class);
+            ->tenantProfile(EditAccount::class)
+            ->tenantMiddleware([
+                StoreLastUsedTenant::class
+            ]);
     }
 }
