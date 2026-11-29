@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Invoices\Tables;
 
+use App\Models\Invoice;
 use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
@@ -13,21 +14,27 @@ class InvoicesTable
         return $table
             ->columns([
                 TextColumn::make('id')
-                    ->sortable(),
+                    ->sortable()
+                    ->numeric(),
                 TextColumn::make('date')
                     ->dateTime("d.m.Y")
+                    ->extraAttributes(['style' => 'font-variant-numeric: tabular-nums'])
                     ->sortable(),
                 TextColumn::make('customer.name')
                     ->searchable(),
                 TextColumn::make('subject')
-                    ->searchable(),
+                    ->searchable()
+                    ->wrap(),
                 TextColumn::make('amount')
                     ->numeric()
-                    ->sortable(),
+                    ->sortable()
+                    ->money(fn(Invoice $incoice) => $incoice->currency)
+                    ->alignEnd(),
                 TextColumn::make('state')
                     ->badge()
                     ->searchable(),
             ])
+            ->defaultSort('id', 'desc')
             ->filters([
                 //
             ])

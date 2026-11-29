@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Invoices\Schemas;
 
+use App\Models\Invoice;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
@@ -24,7 +25,8 @@ class InvoiceInfolist
                 TextEntry::make('subject'),
                 TextEntry::make('date')->date('d.m.Y'),
                 TextEntry::make('customer.name')->label('Customer'),
-                TextEntry::make('amount')->numeric(),
+                TextEntry::make('amount')->numeric()
+                    ->money(fn(Invoice $incoice) => $incoice->currency),
                 TextEntry::make('state')->badge(),
                 TextEntry::make('paid_at')->date('d.m.Y')->placeholder('-'),
             ]);
