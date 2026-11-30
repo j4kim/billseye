@@ -7,8 +7,6 @@ use App\Models\Customer;
 use App\Models\Invoice;
 use App\Tools\Ui;
 use Filament\Infolists\Components\TextEntry;
-use Filament\Schemas\Components\Section;
-use Filament\Schemas\Components\View;
 use Filament\Schemas\Schema;
 
 class InvoiceInfolist
@@ -29,15 +27,6 @@ class InvoiceInfolist
                     ->money(fn(Invoice $incoice) => $incoice->currency),
                 TextEntry::make('state')->badge(),
                 TextEntry::make('paid_at')->date('d.m.Y')->placeholder('-'),
-
-                Section::make('Preview')->schema([
-                    View::make('invoice.iframe'),
-                ])
-                    ->columnSpanFull()
-                    ->compact()
-                    ->collapsible()
-                    ->secondary()
-                    ->persistCollapsed(),
             ]);
     }
 }
