@@ -7,6 +7,7 @@ use App\Models\Invoice;
 use Filament\Actions\ViewAction;
 use Filament\QueryBuilder\Constraints\DateConstraint;
 use Filament\QueryBuilder\Constraints\SelectConstraint;
+use Filament\Tables\Columns\Summarizers\Sum;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\QueryBuilder;
 use Filament\Tables\Table;
@@ -33,7 +34,8 @@ class InvoicesTable
                     ->numeric()
                     ->sortable()
                     ->money(fn(Invoice $incoice) => $incoice->currency)
-                    ->alignEnd(),
+                    ->alignEnd()
+                    ->summarize(Sum::make()),
                 TextColumn::make('state')
                     ->badge()
                     ->searchable(),
@@ -50,6 +52,9 @@ class InvoicesTable
             ->deferFilters(false)
             ->recordActions([
                 ViewAction::make(),
-            ]);
+            ])
+            ->summaries(
+                pageCondition: false,
+            );
     }
 }
