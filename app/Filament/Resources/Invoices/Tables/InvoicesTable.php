@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Invoices\Tables;
 
 use App\Enums\InvoiceState;
+use App\Filament\Resources\Customers\RelationManagers\InvoicesRelationManager;
 use App\Models\Invoice;
 use Filament\Actions\ViewAction;
 use Filament\QueryBuilder\Constraints\DateConstraint;
@@ -26,7 +27,8 @@ class InvoicesTable
                     ->extraAttributes(['style' => 'font-variant-numeric: tabular-nums'])
                     ->sortable(),
                 TextColumn::make('customer.name')
-                    ->searchable(),
+                    ->searchable()
+                    ->hiddenOn(InvoicesRelationManager::class),
                 TextColumn::make('subject')
                     ->searchable()
                     ->wrap(),
