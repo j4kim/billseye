@@ -65,6 +65,7 @@ class AdminPanelProvider extends PanelProvider
             ->tenantMiddleware([
                 StoreLastUsedTenant::class
             ])
-            ->resourceCreatePageRedirect('edit');
+            ->resourceCreatePageRedirect('edit')
+            ->favicon(asset('favicon.svg'));
     }
 }
