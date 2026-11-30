@@ -4,16 +4,29 @@ namespace App\Models;
 
 use App\Enums\InvoiceState;
 use App\Tools\QrBillGenerator;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class Invoice extends Model
 {
     use HasFactory;
+
+    protected static function booted(): void
+    {
+        static::addGlobalScope('tenant', function (Builder $builder) {
+            $userAccountIds = DB::table('account_user')
+                ->where('user_id', Auth::id())
+                ->pluck('account_id');
+            $builder->whereIn('account_id', $userAccountIds);
+        });
+    }
 
     protected function casts(): array
     {
