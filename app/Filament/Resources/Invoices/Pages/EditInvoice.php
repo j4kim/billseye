@@ -13,4 +13,9 @@ class EditInvoice extends EditRecord
     {
         return [];
     }
+
+    public function getHeading(): string
+    {
+        return $this->getRecordTitle();
+    }
 }

@@ -14,4 +14,9 @@ class ViewInvoice extends ViewRecord
     {
         return [];
     }
+
+    public function getHeading(): string
+    {
+        return $this->getRecordTitle();
+    }
 }

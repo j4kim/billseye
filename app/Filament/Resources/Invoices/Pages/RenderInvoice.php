@@ -7,6 +7,7 @@ use BackedEnum;
 use Filament\Resources\Pages\Concerns\InteractsWithRecord;
 use Filament\Resources\Pages\Page;
 use Filament\Support\Icons\Heroicon;
+use Illuminate\Contracts\Support\Htmlable;
 
 class RenderInvoice extends Page
 {
@@ -21,5 +22,20 @@ class RenderInvoice extends Page
     public function mount(int|string $record): void
     {
         $this->record = $this->resolveRecord($record);
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return 'Render';
+    }
+
+    public function getHeading(): string
+    {
+        return $this->getRecordTitle();
+    }
+
+    public function getTitle(): string | Htmlable
+    {
+        return $this->getNavigationLabel();
     }
 }

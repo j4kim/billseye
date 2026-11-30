@@ -81,4 +81,9 @@ class ManageInvoiceItems extends ManageRelatedRecords
             ->defaultSort('order')
             ->paginated(false);
     }
+
+    public function getHeading(): string
+    {
+        return $this->getRecordTitle();
+    }
 }
