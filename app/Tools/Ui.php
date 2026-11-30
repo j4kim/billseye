@@ -33,4 +33,16 @@ class Ui
             TextInput::make('country')->columnSpan(2),
         ])->columns(12);
     }
+
+    public static function addressFieldsetInfolist()
+    {
+        return Fieldset::make('Address')->schema([
+            TextEntry::make('name')->columnSpan(6),
+            TextEntry::make('email')->columnSpan(6),
+            TextEntry::make('street')->columnSpan(4),
+            TextEntry::make('building_number')->columnSpan(2),
+            TextEntry::make('city')->columnSpan(4),
+            TextEntry::make('country')->columnSpan(2),
+        ])->columns(12);
+    }
 }
