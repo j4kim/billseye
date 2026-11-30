@@ -27,10 +27,13 @@ class Ui
         return Fieldset::make('Address')->schema([
             TextInput::make('name')->required()->columnSpan(6),
             TextInput::make('email')->email()->columnSpan(6),
-            TextInput::make('street')->columnSpan(4),
-            TextInput::make('building_number')->columnSpan(2),
-            TextInput::make('city')->columnSpan(4),
-            TextInput::make('country')->columnSpan(2),
+
+            TextInput::make('street')->columnSpan(9),
+            TextInput::make('building_number')->columnSpan(3),
+
+            TextInput::make('postal_code')->columnSpan(3),
+            TextInput::make('city')->columnSpan(6),
+            TextInput::make('country')->columnSpan(3),
         ])->columns(12);
     }
 
@@ -39,10 +42,13 @@ class Ui
         return Fieldset::make('Address')->schema([
             TextEntry::make('name')->columnSpan(6),
             TextEntry::make('email')->columnSpan(6),
-            TextEntry::make('street')->columnSpan(4),
-            TextEntry::make('building_number')->columnSpan(2),
-            TextEntry::make('city')->columnSpan(4),
-            TextEntry::make('country')->columnSpan(2),
+
+            TextEntry::make('street')->columnSpan(9),
+            TextEntry::make('building_number')->columnSpan(3),
+
+            TextEntry::make('postal_code')->columnSpan(3),
+            TextEntry::make('city')->columnSpan(6),
+            TextEntry::make('country')->columnSpan(3),
         ])->columns(12);
     }
 }
