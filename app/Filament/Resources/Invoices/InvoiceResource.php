@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Invoices;
 use App\Filament\Resources\Invoices\Pages\CreateInvoice;
 use App\Filament\Resources\Invoices\Pages\EditInvoice;
 use App\Filament\Resources\Invoices\Pages\ListInvoices;
+use App\Filament\Resources\Invoices\Pages\ManageInvoiceItems;
 use App\Filament\Resources\Invoices\Pages\ViewInvoice;
 use App\Filament\Resources\Invoices\Schemas\InvoiceForm;
 use App\Filament\Resources\Invoices\Schemas\InvoiceInfolist;
@@ -45,9 +46,7 @@ class InvoiceResource extends Resource
 
     public static function getRelations(): array
     {
-        return [
-            // InvoiceItemsRelationManager::class,
-        ];
+        return [];
     }
 
     public static function getPages(): array
@@ -57,6 +56,7 @@ class InvoiceResource extends Resource
             'create' => CreateInvoice::route('/create'),
             'view' => ViewInvoice::route('/{record}'),
             'edit' => EditInvoice::route('/{record}/edit'),
+            'items' => ManageInvoiceItems::route('/{record}/items')
         ];
     }
 
@@ -65,6 +65,7 @@ class InvoiceResource extends Resource
         return $page->generateNavigationItems([
             ViewInvoice::class,
             EditInvoice::class,
+            ManageInvoiceItems::class,
         ]);
     }
 }

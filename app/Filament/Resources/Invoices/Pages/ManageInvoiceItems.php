@@ -1,23 +1,30 @@
 <?php
 
-namespace App\Filament\Resources\Invoices\RelationManagers;
+namespace App\Filament\Resources\Invoices\Pages;
 
+use App\Filament\Resources\Invoices\InvoiceResource;
 use App\Models\InvoiceItem;
+use BackedEnum;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\TextInput;
-use Filament\Resources\RelationManagers\RelationManager;
+use Filament\Resources\Pages\ManageRelatedRecords;
 use Filament\Schemas\Schema;
 use Filament\Support\Enums\Width;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
-class InvoiceItemsRelationManager extends RelationManager
+class ManageInvoiceItems extends ManageRelatedRecords
 {
+    protected static string $resource = InvoiceResource::class;
+
     protected static string $relationship = 'invoiceItems';
+
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedListBullet;
 
     public function form(Schema $schema): Schema
     {
@@ -71,6 +78,7 @@ class InvoiceItemsRelationManager extends RelationManager
                 ]),
             ])
             ->reorderable('order')
+            ->defaultSort('order')
             ->paginated(false);
     }
 }
