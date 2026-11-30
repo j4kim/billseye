@@ -44,8 +44,7 @@ class InvoiceItemsRelationManager extends RelationManager
         return $table
             ->recordTitleAttribute('description')
             ->columns([
-                TextColumn::make('description')
-                    ->searchable(),
+                TextColumn::make('description'),
                 TextColumn::make('quantity')
                     ->numeric(),
                 TextColumn::make('unit_price')
@@ -71,6 +70,7 @@ class InvoiceItemsRelationManager extends RelationManager
                     DeleteBulkAction::make(),
                 ]),
             ])
-            ->reorderable('order');
+            ->reorderable('order')
+            ->paginated(false);
     }
 }
