@@ -3,8 +3,8 @@
 namespace App\Filament\Resources\Invoices\Schemas;
 
 use App\Models\Invoice;
+use App\Tools\Ui;
 use Filament\Infolists\Components\TextEntry;
-use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 
 class InvoiceInfolist
@@ -13,15 +13,8 @@ class InvoiceInfolist
     {
         return $schema
             ->components([
-                Section::make('System')->schema([
-                    TextEntry::make('id'),
-                    TextEntry::make('created_at')->dateTime('d.m.Y H:i'),
-                    TextEntry::make('updated_at')->dateTime('d.m.Y H:i'),
-                ])
-                    ->compact()
-                    ->collapsed()
-                    ->columnSpanFull()
-                    ->columns(3),
+                Ui::systemSection(),
+
                 TextEntry::make('subject'),
                 TextEntry::make('date')->date('d.m.Y'),
                 TextEntry::make('customer.name')->label('Customer'),
