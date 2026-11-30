@@ -17,9 +17,6 @@ class CustomersTable
                     ->numeric(),
                 TextColumn::make('name')
                     ->searchable(),
-                TextColumn::make('email')
-                    ->label('Email address')
-                    ->searchable(),
                 TextColumn::make('invoices_count')
                     ->label("Invoices")
                     ->counts('invoices')
