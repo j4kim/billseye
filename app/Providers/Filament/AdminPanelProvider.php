@@ -64,6 +64,7 @@ class AdminPanelProvider extends PanelProvider
             ->tenantProfile(EditAccount::class)
             ->tenantMiddleware([
                 StoreLastUsedTenant::class
-            ]);
+            ])
+            ->resourceCreatePageRedirect('edit');
     }
 }
