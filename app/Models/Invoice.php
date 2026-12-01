@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\InvoiceState;
 use App\Tools\PdfService;
 use App\Tools\QrBillGenerator;
+use Exception;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -132,5 +133,10 @@ class Invoice extends Model
             'reference' => $this->id,
             'additional-information' => Str::replaceMatches('/\. .*/', '', $this->subject),
         ]);
+    }
+
+    public function sendMail()
+    {
+        throw new Exception("Not implemented");
     }
 }

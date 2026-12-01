@@ -6,10 +6,12 @@ use App\Filament\Resources\Invoices\InvoiceResource;
 use App\Models\Invoice;
 use App\Tools\CommonInvoiceActions;
 use BackedEnum;
+use Exception;
 use Filament\Actions\Action;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\TextInput;
 use Filament\Infolists\Components\TextEntry;
+use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 use Filament\Schemas\Components\Callout;
 use Filament\Schemas\Schema;
@@ -64,7 +66,22 @@ class MailInvoice extends EditRecord
         return [
             Action::make('send')
                 ->icon(Heroicon::OutlinedPaperAirplane)
-                ->action(fn(Invoice $record) => dd('todo')),
+                ->action(function (Invoice $record) {
+                    try {
+                        $record->sendMail();
+                        Notification::make()
+                            ->title("Success")
+                            ->body("Mail sent")
+                            ->success()
+                            ->send();
+                    } catch (Exception $e) {
+                        Notification::make()
+                            ->title("Error")
+                            ->body($e->getMessage())
+                            ->danger()
+                            ->send();
+                    }
+                }),
         ];
     }
 }
