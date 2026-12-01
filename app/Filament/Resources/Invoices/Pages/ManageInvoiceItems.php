@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Invoices\Pages;
 
 use App\Filament\Resources\Invoices\InvoiceResource;
+use App\Models\Invoice;
 use App\Models\InvoiceItem;
 use BackedEnum;
 use Filament\Actions\BulkActionGroup;
@@ -85,5 +86,18 @@ class ManageInvoiceItems extends ManageRelatedRecords
     public function getHeading(): string
     {
         return $this->getRecordTitle();
+    }
+
+    public static function getNavigationBadge(): ?string
+    {
+        $invoice = request()->route('record');
+
+        if (! $invoice instanceof Invoice) {
+            $invoice = Invoice::query()->find($invoice);
+        }
+
+        return $invoice
+            ? (string) $invoice->invoiceItems()->count()
+            : null;
     }
 }
