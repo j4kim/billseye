@@ -55,12 +55,17 @@ class PdfInvoice extends Page
                     $this->pdfVersion++;
                 }),
             ActionGroup::make([
-                Action::make('coucou')
+                Action::make('open')
                     ->label("Open PDF in new tab")
                     ->icon(Heroicon::ArrowUpRight)
                     ->url(fn(Invoice $record) => route('invoices.pdf', ['invoice' => $record]))
                     ->openUrlInNewTab()
-                    ->disabled(fn(Invoice $record) => !$record->pdf_path)
+                    ->disabled(fn(Invoice $record) => !$record->pdf_path),
+                Action::make('download')
+                    ->icon(Heroicon::ArrowDownTray)
+                    ->url(fn(Invoice $record) => route('invoices.pdf.download', ['invoice' => $record]))
+                    ->openUrlInNewTab()
+                    ->disabled(fn(Invoice $record) => !$record->pdf_path),
             ])
         ];
     }
