@@ -30,6 +30,12 @@ class Invoice extends Model
                 ->pluck('account_id');
             $builder->whereIn('account_id', $userAccountIds);
         });
+
+        static::saving(function (Invoice $invoice) {
+            if ($invoice->isDirty('subject')) {
+                $invoice->email_subject = "Facture - " . $invoice->subject;
+            }
+        });
     }
 
     protected function casts(): array
