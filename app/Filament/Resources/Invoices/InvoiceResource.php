@@ -6,6 +6,7 @@ use App\Filament\Resources\Invoices\Pages\CreateInvoice;
 use App\Filament\Resources\Invoices\Pages\EditInvoice;
 use App\Filament\Resources\Invoices\Pages\ListInvoices;
 use App\Filament\Resources\Invoices\Pages\ManageInvoiceItems;
+use App\Filament\Resources\Invoices\Pages\PdfInvoice;
 use App\Filament\Resources\Invoices\Pages\RenderInvoice;
 use App\Filament\Resources\Invoices\Pages\ViewInvoice;
 use App\Filament\Resources\Invoices\Schemas\InvoiceForm;
@@ -59,6 +60,7 @@ class InvoiceResource extends Resource
             'edit' => EditInvoice::route('/{record}/edit'),
             'items' => ManageInvoiceItems::route('/{record}/items'),
             'render' => RenderInvoice::route('/{record}/render'),
+            'pdf' => PdfInvoice::route('/{record}/pdf'),
         ];
     }
 
@@ -69,6 +71,7 @@ class InvoiceResource extends Resource
             EditInvoice::class,
             ManageInvoiceItems::class,
             RenderInvoice::class,
+            PdfInvoice::class,
         ]);
     }
 }
