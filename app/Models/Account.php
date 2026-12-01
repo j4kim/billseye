@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Exception;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -31,5 +32,23 @@ class Account extends Model
     public function users(): BelongsToMany
     {
         return $this->belongsToMany(User::class)->withTimestamps();
+    }
+
+    public function configureMailer()
+    {
+        $smtpc = $this->smtp_config;
+
+        foreach (['host', 'port', 'password', 'username'] as $key) {
+            if (empty($smtpc[$key])) {
+                throw new Exception("$key missing in SMTP config for account $this->name");
+            }
+        }
+
+        config([
+            "mail.mailers.account-$this->id" => array_merge(
+                config('mail.mailers.smtp'),
+                $smtpc
+            )
+        ]);
     }
 }

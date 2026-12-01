@@ -137,6 +137,20 @@ class Invoice extends Model
 
     public function sendMail()
     {
-        throw new Exception("Not implemented");
+        if (!$this->pdf_path || !Storage::exists($this->pdf_path)) {
+            throw new Exception("PDF missing");
+        }
+        if (!$this->customer?->email) {
+            throw new Exception("Customer has no email address");
+        }
+        if (!$this->email_subject) {
+            throw new Exception("No email subject");
+        }
+        if (!$this->email_body) {
+            throw new Exception("No email content");
+        }
+        /** @var Account $account */
+        $account = $this->account;
+        $account->configureSmtp();
     }
 }
