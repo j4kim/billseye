@@ -4,9 +4,9 @@ namespace App\Filament\Resources\Invoices\Schemas;
 
 use App\Enums\InvoiceState;
 use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Textarea;
 use Filament\Schemas\Schema;
 
 class InvoiceForm
@@ -18,17 +18,18 @@ class InvoiceForm
                 Select::make('customer_id')
                     ->relationship('customer', 'name')
                     ->searchable(),
+                TextInput::make('subject')
+                    ->required()
+                    ->columnSpan(2),
                 DatePicker::make('date')
                     ->required()
                     ->default(now()),
-                TextInput::make('subject')
-                    ->required(),
                 Select::make('currency')
                     ->options(['CHF' => 'CHF', 'EUR' => 'EUR'])
                     ->default('CHF'),
                 TextInput::make('amount')
                     ->numeric(),
-                Textarea::make('footer')
+                RichEditor::make('footer')
                     ->columnSpanFull(),
                 Select::make('layout')
                     ->options([
