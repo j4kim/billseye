@@ -5,6 +5,8 @@ namespace App\Filament\Resources\Invoices\Tables;
 use App\Enums\InvoiceState;
 use App\Filament\Resources\Customers\RelationManagers\InvoicesRelationManager;
 use App\Models\Invoice;
+use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\ViewAction;
 use Filament\QueryBuilder\Constraints\DateConstraint;
 use Filament\QueryBuilder\Constraints\SelectConstraint;
@@ -54,6 +56,11 @@ class InvoicesTable
             ->deferFilters(false)
             ->recordActions([
                 ViewAction::make(),
+            ])
+            ->toolbarActions([
+                BulkActionGroup::make([
+                    DeleteBulkAction::make(),
+                ]),
             ])
             ->summaries(
                 pageCondition: false,
