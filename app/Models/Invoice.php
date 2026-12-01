@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -23,6 +24,7 @@ class Invoice extends Model
     protected static function booted(): void
     {
         static::addGlobalScope('tenant', function (Builder $builder) {
+            if (App::runningInConsole()) return;
             $userAccountIds = DB::table('account_user')
                 ->where('user_id', Auth::id())
                 ->pluck('account_id');
