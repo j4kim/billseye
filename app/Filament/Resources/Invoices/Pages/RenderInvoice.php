@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Invoices\Pages;
 
 use App\Filament\Resources\Invoices\InvoiceResource;
+use App\Tools\CommonInvoiceActions;
 use BackedEnum;
 use Filament\Resources\Pages\Concerns\InteractsWithRecord;
 use Filament\Resources\Pages\Page;
@@ -11,6 +12,7 @@ use Illuminate\Contracts\Support\Htmlable;
 
 class RenderInvoice extends Page
 {
+    use CommonInvoiceActions;
     use InteractsWithRecord;
 
     protected static string $resource = InvoiceResource::class;
@@ -27,11 +29,6 @@ class RenderInvoice extends Page
     public static function getNavigationLabel(): string
     {
         return 'Render';
-    }
-
-    public function getHeading(): string
-    {
-        return $this->getRecordTitle();
     }
 
     public function getTitle(): string | Htmlable

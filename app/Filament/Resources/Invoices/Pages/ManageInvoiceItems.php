@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Invoices\Pages;
 use App\Filament\Resources\Invoices\InvoiceResource;
 use App\Models\Invoice;
 use App\Models\InvoiceItem;
+use App\Tools\CommonInvoiceActions;
 use BackedEnum;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\CreateAction;
@@ -21,6 +22,8 @@ use Filament\Tables\Table;
 
 class ManageInvoiceItems extends ManageRelatedRecords
 {
+    use CommonInvoiceActions;
+
     protected static string $resource = InvoiceResource::class;
 
     protected static string $relationship = 'invoiceItems';
@@ -81,11 +84,6 @@ class ManageInvoiceItems extends ManageRelatedRecords
             ->reorderable('order')
             ->defaultSort('order')
             ->paginated(false);
-    }
-
-    public function getHeading(): string
-    {
-        return $this->getRecordTitle();
     }
 
     public static function getNavigationBadge(): ?string
