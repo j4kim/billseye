@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\InvoiceState;
+use App\Tools\PdfService;
 use App\Tools\QrBillGenerator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -12,6 +13,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class Invoice extends Model
@@ -79,6 +81,20 @@ class Invoice extends Model
     {
         $this->amount = $this->invoiceItems->pluck('total')->sum();
         $this->save();
+    }
+
+    public function generatePDF()
+    {
+        $html = view('invoice.preview', ['invoice' => $this])->render();
+        $pdf = PdfService::createPdf($html);
+        $path = 'billseye/' . app()->environment() . '/invoices/' . $this->id . '.pdf';
+        if (Storage::put($path, $pdf)) {
+            $this->pdf_path = $path;
+            $this->pdf_generated_at = now();
+            $this->save();
+        } else {
+            abort(500, "Unable to store PDF file");
+        }
     }
 
     public function generateQrBill(): string

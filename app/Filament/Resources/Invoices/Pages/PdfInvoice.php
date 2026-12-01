@@ -3,7 +3,9 @@
 namespace App\Filament\Resources\Invoices\Pages;
 
 use App\Filament\Resources\Invoices\InvoiceResource;
+use App\Models\Invoice;
 use BackedEnum;
+use Filament\Actions\Action;
 use Filament\Resources\Pages\Concerns\InteractsWithRecord;
 use Filament\Resources\Pages\Page;
 use Filament\Support\Icons\Heroicon;
@@ -12,6 +14,8 @@ use Illuminate\Contracts\Support\Htmlable;
 class PdfInvoice extends Page
 {
     use InteractsWithRecord;
+
+    public int $pdfVersion = 0;
 
     protected static string $resource = InvoiceResource::class;
 
@@ -37,5 +41,18 @@ class PdfInvoice extends Page
     public function getTitle(): string | Htmlable
     {
         return $this->getNavigationLabel();
+    }
+
+    protected function getHeaderActions(): array
+    {
+        return [
+            Action::make('generate')
+                ->label("Generate PDF")
+                ->icon(Heroicon::OutlinedBolt)
+                ->action(function (Invoice $record): void {
+                    $record->generatePDF();
+                    $this->pdfVersion++;
+                }),
+        ];
     }
 }
