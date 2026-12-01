@@ -6,6 +6,7 @@ use App\Filament\Resources\Invoices\InvoiceResource;
 use App\Models\Invoice;
 use App\Tools\CommonInvoiceActions;
 use BackedEnum;
+use Filament\Actions\Action;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\TextInput;
 use Filament\Infolists\Components\TextEntry;
@@ -56,5 +57,14 @@ class MailInvoice extends EditRecord
     public function getBreadcrumb(): string
     {
         return $this->getNavigationLabel();
+    }
+
+    public function getMainActions(): array
+    {
+        return [
+            Action::make('send')
+                ->icon(Heroicon::OutlinedPaperAirplane)
+                ->action(fn(Invoice $record) => dd('todo')),
+        ];
     }
 }
