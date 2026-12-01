@@ -6,6 +6,7 @@ use App\Filament\Resources\Invoices\Pages\PdfInvoice;
 use App\Models\Invoice;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
+use Filament\Actions\DeleteAction;
 use Filament\Support\Icons\Heroicon;
 use Livewire\Component;
 
@@ -41,6 +42,7 @@ trait CommonInvoiceActions
                     ->url(fn(Invoice $record) => route('invoices.pdf.download', ['invoice' => $record]))
                     ->openUrlInNewTab()
                     ->disabled(fn(Invoice $record) => !$record->pdf_path),
+                DeleteAction::make(),
             ])
         ];
     }
