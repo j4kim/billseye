@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\InvoiceState;
+use App\Mail\InvoiceMail;
 use App\Tools\PdfService;
 use App\Tools\QrBillGenerator;
 use Exception;
@@ -15,6 +16,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
@@ -151,6 +153,15 @@ class Invoice extends Model
         }
         /** @var Account $account */
         $account = $this->account;
-        $account->configureSmtp();
+        $mailer = $account->configureMailer();
+
+        $mailer->to($this->customer->email)
+            ->cc($this->email_cc)
+            ->bcc($this->email_bcc)
+            ->send(new InvoiceMail($this));
+
+        $this->email_sent_at = now();
+        $this->state = InvoiceState::Sent;
+        $this->save();
     }
 }
