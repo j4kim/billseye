@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Invoices;
 use App\Filament\Resources\Invoices\Pages\CreateInvoice;
 use App\Filament\Resources\Invoices\Pages\EditInvoice;
 use App\Filament\Resources\Invoices\Pages\ListInvoices;
+use App\Filament\Resources\Invoices\Pages\MailInvoice;
 use App\Filament\Resources\Invoices\Pages\ManageInvoiceItems;
 use App\Filament\Resources\Invoices\Pages\PdfInvoice;
 use App\Filament\Resources\Invoices\Pages\RenderInvoice;
@@ -61,6 +62,7 @@ class InvoiceResource extends Resource
             'items' => ManageInvoiceItems::route('/{record}/items'),
             'render' => RenderInvoice::route('/{record}/render'),
             'pdf' => PdfInvoice::route('/{record}/pdf'),
+            'mail' => MailInvoice::route('/{record}/mail'),
         ];
     }
 
@@ -72,6 +74,7 @@ class InvoiceResource extends Resource
             ManageInvoiceItems::class,
             RenderInvoice::class,
             PdfInvoice::class,
+            MailInvoice::class,
         ]);
     }
 }

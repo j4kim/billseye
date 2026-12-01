@@ -3,6 +3,7 @@
 namespace App\Tools;
 
 use App\Enums\InvoiceState;
+use App\Filament\Resources\Invoices\Pages\MailInvoice;
 use App\Filament\Resources\Invoices\Pages\PdfInvoice;
 use App\Filament\Resources\Invoices\Pages\ViewInvoice;
 use App\Models\Invoice;
@@ -30,6 +31,10 @@ trait CommonInvoiceActions
                 ->icon(Heroicon::OutlinedBolt)
                 ->action(fn(Invoice $record) => $record->generatePDF())
                 ->visible(fn(Component $livewire) => $livewire instanceof PdfInvoice),
+            Action::make('send')
+                ->icon(Heroicon::OutlinedPaperAirplane)
+                ->action(fn(Invoice $record) => dd('todo'))
+                ->visible(fn(Component $livewire) => $livewire instanceof MailInvoice),
             ActionGroup::make([
                 Action::make('open_pdf')
                     ->label("Open PDF in new tab")
