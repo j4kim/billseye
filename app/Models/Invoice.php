@@ -36,6 +36,7 @@ class Invoice extends Model
             'date' => 'date',
             'amount' => 'float',
             'state' => InvoiceState::class,
+            'pdf_generated_at' => 'date',
         ];
     }
 

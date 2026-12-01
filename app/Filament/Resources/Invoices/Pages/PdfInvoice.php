@@ -15,8 +15,6 @@ class PdfInvoice extends Page
     use CommonInvoiceActions;
     use InteractsWithRecord;
 
-    public int $pdfVersion = 0;
-
     protected static string $resource = InvoiceResource::class;
 
     protected string $view = 'filament.resources.invoices.pages.pdf-invoice';
