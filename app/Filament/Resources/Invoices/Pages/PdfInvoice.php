@@ -6,6 +6,7 @@ use App\Filament\Resources\Invoices\InvoiceResource;
 use App\Models\Invoice;
 use BackedEnum;
 use Filament\Actions\Action;
+use Filament\Actions\ActionGroup;
 use Filament\Resources\Pages\Concerns\InteractsWithRecord;
 use Filament\Resources\Pages\Page;
 use Filament\Support\Icons\Heroicon;
@@ -53,6 +54,14 @@ class PdfInvoice extends Page
                     $record->generatePDF();
                     $this->pdfVersion++;
                 }),
+            ActionGroup::make([
+                Action::make('coucou')
+                    ->label("Open PDF in new tab")
+                    ->icon(Heroicon::ArrowUpRight)
+                    ->url(fn(Invoice $record) => route('invoices.pdf', ['invoice' => $record]))
+                    ->openUrlInNewTab()
+                    ->disabled(fn(Invoice $record) => !$record->pdf_path)
+            ])
         ];
     }
 }
