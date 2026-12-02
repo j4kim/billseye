@@ -16,12 +16,16 @@ class InvoiceMail extends Mailable
 {
     use Queueable, SerializesModels;
 
+    public string $text;
+
     /**
      * Create a new message instance.
      */
     public function __construct(
-        private Invoice $invoice
-    ) {}
+        public Invoice $invoice
+    ) {
+        $this->text = $this->getText();
+    }
 
     /**
      * Get the message envelope.
@@ -40,7 +44,8 @@ class InvoiceMail extends Mailable
     public function content(): Content
     {
         return new Content(
-            htmlString: $this->invoice->email_content,
+            view: 'mail.invoice',
+            text: 'mail.invoice-text',
         );
     }
 
@@ -56,5 +61,23 @@ class InvoiceMail extends Mailable
                 ->as($this->invoice->pdfFilename)
                 ->withMime('application/pdf'),
         ];
+    }
+
+    public function getText(): string
+    {
+        // Les liens : "texte (url)" pour ne pas perdre l'URL
+        $html = preg_replace(
+            '#<a\s[^>]*href=["\']([^"\']+)["\'][^>]*>(.*?)</a>#is',
+            '$2 ($1)',
+            $this->invoice->email_content
+        );
+
+        // Sauts de ligne pour les blocs et les <br>
+        $html = preg_replace('#</p>|<br\s*/?>|</li>|</h[1-6]>#i', "\n", $html);
+
+        $text = html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+        // Réduit les lignes vides multiples
+        return trim(preg_replace("/\n{3,}/", "\n\n", $text));
     }
 }
