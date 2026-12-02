@@ -2,63 +2,53 @@
 
 namespace App\Models;
 
+use App\Enums\InvoiceState;
+use App\Mail\InvoiceMail;
+use App\Tools\PdfService;
 use App\Tools\QrBillGenerator;
-use Illuminate\Contracts\Database\Eloquent\Builder;
+use Exception;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
-use Orchid\Filters\Filterable;
-use Orchid\Filters\Types\Like;
-use Orchid\Screen\AsSource;
 
 class Invoice extends Model
 {
-    use HasFactory, AsSource, Filterable;
+    use HasFactory;
 
     protected static function booted(): void
     {
-        if (App::runningInConsole()) return;
-        // Scope only invoices attached to accounts attached to the current user
-        static::addGlobalScope('selectedAccount', function (Builder $builder) {
-            $builder->where('account_id', session('account.selected.id'));
+        static::addGlobalScope('tenant', function (Builder $builder) {
+            if (App::runningInConsole()) return;
+            $userAccountIds = DB::table('account_user')
+                ->where('user_id', Auth::id())
+                ->pluck('account_id');
+            $builder->whereIn('account_id', $userAccountIds);
+        });
+
+        static::saving(function (Invoice $invoice) {
+            if ($invoice->isDirty('subject')) {
+                $invoice->email_subject = "Facture - " . $invoice->subject;
+            }
         });
     }
-
-    /**
-     * @var array
-     */
-    protected $guarded = [];
-
-    /**
-     * Name of columns to which http sorting can be applied
-     *
-     * @var array
-     */
-    protected $allowedSorts = [
-        'id',
-        'date',
-        'amount',
-        'state',
-    ];
-
-    /**
-     * Name of columns to which http filter can be applied
-     *
-     * @var array
-     */
-    protected $allowedFilters = [
-        'subject' => Like::class,
-    ];
 
     protected function casts(): array
     {
         return [
             'date' => 'date',
             'amount' => 'float',
+            'state' => InvoiceState::class,
+            'pdf_generated_at' => 'datetime',
+            'email_sent_at' => 'datetime',
         ];
     }
 
@@ -106,6 +96,20 @@ class Invoice extends Model
         $this->save();
     }
 
+    public function generatePDF()
+    {
+        $html = view('invoice.preview', ['invoice' => $this])->render();
+        $pdf = PdfService::createPdf($html);
+        $path = 'billseye/' . app()->environment() . '/invoices/' . $this->id . '.pdf';
+        if (Storage::put($path, $pdf)) {
+            $this->pdf_path = $path;
+            $this->pdf_generated_at = now();
+            $this->save();
+        } else {
+            abort(500, "Unable to store PDF file");
+        }
+    }
+
     public function generateQrBill(): string
     {
         return QrBillGenerator::generate([
@@ -131,5 +135,33 @@ class Invoice extends Model
             'reference' => $this->id,
             'additional-information' => Str::replaceMatches('/\. .*/', '', $this->subject),
         ]);
+    }
+
+    public function sendMail()
+    {
+        if (!$this->pdf_path || !Storage::exists($this->pdf_path)) {
+            throw new Exception("PDF missing");
+        }
+        if (!$this->customer?->email) {
+            throw new Exception("Customer has no email address");
+        }
+        if (!$this->email_subject) {
+            throw new Exception("No email subject");
+        }
+        if (!$this->email_content) {
+            throw new Exception("No email content");
+        }
+        /** @var Account $account */
+        $account = $this->account;
+        $mailer = $account->configureMailer();
+
+        $mailer->to($this->customer->email)
+            ->cc($this->email_cc)
+            ->bcc($this->email_bcc)
+            ->send(new InvoiceMail($this));
+
+        $this->email_sent_at = now();
+        $this->state = InvoiceState::Sent;
+        $this->save();
     }
 }
