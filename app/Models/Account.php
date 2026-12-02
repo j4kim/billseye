@@ -40,7 +40,7 @@ class Account extends Model
     {
         $smtpc = $this->smtp_config;
 
-        foreach (['host', 'port', 'password', 'username'] as $key) {
+        foreach (['host', 'port', 'password'] as $key) {
             if (empty($smtpc[$key])) {
                 throw new Exception("$key missing in SMTP config for account $this->name");
             }
@@ -49,6 +49,7 @@ class Account extends Model
         config([
             "mail.mailers.account-$this->id" => array_merge(
                 config('mail.mailers.smtp'),
+                ['username' => $this->email],
                 $smtpc
             )
         ]);
