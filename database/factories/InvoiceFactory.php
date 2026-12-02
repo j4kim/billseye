@@ -25,7 +25,7 @@ class InvoiceFactory extends Factory
                 'Sent',
                 'Paid',
             ]),
-            'layout' => implode('<br><br>', fake()->paragraphs(2)),
+            'footer' => implode('<br><br>', fake()->paragraphs(2)),
             'currency' => 'CHF',
             'amount' => fake()->randomNumber(3)
         ];

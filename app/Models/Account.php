@@ -2,18 +2,17 @@
 
 namespace App\Models;
 
-use Illuminate\Contracts\Database\Eloquent\Builder;
+use Exception;
+use Illuminate\Contracts\Mail\Mailer;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Support\Facades\App;
-use Orchid\Filters\Filterable;
-use Orchid\Screen\AsSource;
+use Illuminate\Support\Facades\Mail;
 
 class Account extends Model
 {
-    use AsSource, Filterable, HasFactory;
+    use HasFactory;
 
     protected function casts(): array
     {
@@ -37,32 +36,24 @@ class Account extends Model
         return $this->belongsToMany(User::class)->withTimestamps();
     }
 
-    protected static function booted(): void
+    public function configureMailer(): Mailer
     {
-        if (App::runningInConsole()) return;
-        // Scope only accounts attached to the current user
-        static::addGlobalScope('mine', function (Builder $builder) {
-            $builder->whereIn('id', session('account.ids') ?? []);
-        });
-    }
+        $smtpc = $this->smtp_config;
 
-    public function isSelected(): bool
-    {
-        return $this->id === session('account.selected.id');
-    }
+        foreach (['host', 'port', 'password'] as $key) {
+            if (empty($smtpc[$key])) {
+                throw new Exception("$key missing in SMTP config for account $this->name");
+            }
+        }
 
-    public static function storeInSession()
-    {
-        $user = auth()->user();
-        session(['account' => [
-            'ids' => $user->accounts->pluck('id')->toArray(),
-            'names' => $user->accounts->pluck('id', 'name')->toArray(),
-            'selected' => $user->accounts->find($user->selected_account_id),
-        ]]);
-    }
+        config([
+            "mail.mailers.account-$this->id" => array_merge(
+                config('mail.mailers.smtp'),
+                ['username' => $this->email],
+                $smtpc
+            )
+        ]);
 
-    public function makeSelected()
-    {
-        auth()->user()->update(['selected_account_id' => $this->id]);
+        return Mail::mailer("account-$this->id");
     }
 }
