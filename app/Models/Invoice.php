@@ -148,7 +148,7 @@ class Invoice extends Model
         if (!$this->email_subject) {
             throw new Exception("No email subject");
         }
-        if (!$this->email_body) {
+        if (!$this->email_content) {
             throw new Exception("No email content");
         }
         /** @var Account $account */
