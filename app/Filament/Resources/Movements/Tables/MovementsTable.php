@@ -19,6 +19,7 @@ use Filament\Tables\Columns\Summarizers\Sum;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 
 class MovementsTable
 {
@@ -48,6 +49,13 @@ class MovementsTable
                     ->numeric(2, decimalSeparator: '.', thousandsSeparator: "'")
                     ->searchable()
                     ->summarize(Sum::make()->numeric(2, decimalSeparator: '.', thousandsSeparator: "'")),
+                TextColumn::make('creditDebit')
+                    ->alignEnd()
+                    ->sortable()
+                    ->numeric(2, decimalSeparator: '.', thousandsSeparator: "'")
+                    ->sortable(query: function (Builder $query, string $direction): Builder {
+                        return $query->orderByRaw("IFNULL(credit,0) + IFNULL(debit,0) $direction");
+                    }),
                 TextColumn::make('tags.value')
                     ->badge()
                     ->wrap()
