@@ -15,7 +15,9 @@ class InvoiceInfolist
     {
         return $schema
             ->components([
-                Ui::systemSection(),
+                Ui::systemSection([
+                    TextEntry::make('scor_ref'),
+                ])->columns(4),
 
                 TextEntry::make('subject'),
                 TextEntry::make('date')->date('d.m.Y'),

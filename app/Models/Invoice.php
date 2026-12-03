@@ -16,9 +16,9 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Sprain\SwissQrBill\Reference\RfCreditorReferenceGenerator;
 
 class Invoice extends Model
 {
@@ -38,6 +38,11 @@ class Invoice extends Model
             if ($invoice->isDirty('subject')) {
                 $invoice->email_subject = "Facture - " . $invoice->subject;
             }
+        });
+
+        static::created(function (Invoice $invoice) {
+            $invoice->scor_ref = RfCreditorReferenceGenerator::generate($invoice->id);
+            $invoice->save();
         });
     }
 
