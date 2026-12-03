@@ -35,12 +35,14 @@ class MovementsTable
                     ->sortable()
                     ->color(Color::Blue)
                     ->numeric(2, decimalSeparator: '.', thousandsSeparator: "'")
+                    ->searchable()
                     ->summarize(Sum::make()->numeric(2, decimalSeparator: '.', thousandsSeparator: "'")),
                 TextColumn::make('debit')
                     ->alignEnd()
                     ->sortable()
                     ->color(Color::Red)
                     ->numeric(2, decimalSeparator: '.', thousandsSeparator: "'")
+                    ->searchable()
                     ->summarize(Sum::make()->numeric(2, decimalSeparator: '.', thousandsSeparator: "'")),
                 TextColumn::make('tags.value')
                     ->badge()
