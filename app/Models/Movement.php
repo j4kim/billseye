@@ -31,11 +31,4 @@ class Movement extends Model
     {
         return $this->belongsTo(Account::class);
     }
-
-    protected function creditDebit(): Attribute
-    {
-        return Attribute::make(
-            fn() => $this->credit + $this->debit,
-        );
-    }
 }

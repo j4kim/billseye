@@ -34,28 +34,14 @@ class MovementsTable
                     ->wrap()
                     ->size(TextSize::ExtraSmall)
                     ->searchable(),
-                TextColumn::make('credit')
-                    ->numeric(2)
+                TextColumn::make('creditdebit')
+                    ->label('Amount')
                     ->alignEnd()
-                    ->sortable()
-                    ->color(Color::Blue)
+                    ->color(fn($state) => $state > 0 ? Color::Blue : Color::Red)
                     ->numeric(2, decimalSeparator: '.', thousandsSeparator: "'")
+                    ->sortable()
                     ->searchable()
                     ->summarize(Sum::make()->numeric(2, decimalSeparator: '.', thousandsSeparator: "'")),
-                TextColumn::make('debit')
-                    ->alignEnd()
-                    ->sortable()
-                    ->color(Color::Red)
-                    ->numeric(2, decimalSeparator: '.', thousandsSeparator: "'")
-                    ->searchable()
-                    ->summarize(Sum::make()->numeric(2, decimalSeparator: '.', thousandsSeparator: "'")),
-                TextColumn::make('creditDebit')
-                    ->alignEnd()
-                    ->sortable()
-                    ->numeric(2, decimalSeparator: '.', thousandsSeparator: "'")
-                    ->sortable(query: function (Builder $query, string $direction): Builder {
-                        return $query->orderByRaw("IFNULL(credit,0) + IFNULL(debit,0) $direction");
-                    }),
                 TextColumn::make('tags.value')
                     ->badge()
                     ->wrap()
