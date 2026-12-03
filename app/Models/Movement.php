@@ -25,4 +25,9 @@ class Movement extends Model
     {
         return $this->belongsTo(Invoice::class);
     }
+
+    public function account(): BelongsTo
+    {
+        return $this->belongsTo(Account::class);
+    }
 }
