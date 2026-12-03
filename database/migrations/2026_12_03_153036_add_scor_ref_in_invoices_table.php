@@ -1,10 +1,8 @@
 <?php
 
-use App\Models\Invoice;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-use Sprain\SwissQrBill\Reference\RfCreditorReferenceGenerator;
 
 return new class extends Migration
 {
@@ -16,10 +14,6 @@ return new class extends Migration
         Schema::table('invoices', function (Blueprint $table) {
             $table->string('scor_ref')->nullable();
         });
-        foreach (Invoice::all() as $invoice) {
-            $invoice->scor_ref = RfCreditorReferenceGenerator::generate($invoice->id);
-            $invoice->save();
-        }
     }
 
     /**
