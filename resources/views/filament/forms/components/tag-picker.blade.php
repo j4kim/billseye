@@ -9,23 +9,25 @@
     }" {{ $getExtraAttributeBag() }}>
         <div style="display:flex; flex-wrap:wrap; gap:4px">
             @foreach ($allTags as $tag)
-                <div x-show="!state.includes({{ $tag->id }})" style="flex-shrink:0">
-                    <x-filament::badge :color="$tag->colorName" x-on:click="state.push({{ $tag->id }})">
-                        {{ $tag->value }}
-                    </x-filament::badge>
-                </div>
+                <x-filament::badge
+                    x-show="!state.includes({{ $tag->id }})"
+                    :color="$tag->colorName"
+                    x-on:click="state.push({{ $tag->id }})"
+                >
+                    {{ $tag->value }}
+                </x-filament::badge>
             @endforeach
         </div>
         <div style="margin: 16px 0 8px">Selected</div>
         <div style="display:flex; flex-wrap:wrap; gap:4px">
             @foreach ($allTags as $tag)
-                <div x-show="state.includes({{ $tag->id }})" style="flex-shrink:0">
-                    <x-filament::badge :color="$tag->colorName"
-                        x-on:click="state = state.filter(id => id != {{ $tag->id }})"
-                    >
-                        {{ $tag->value }}
-                    </x-filament::badge>
-                </div>
+                <x-filament::badge
+                    x-show="state.includes({{ $tag->id }})"
+                    :color="$tag->colorName"
+                    x-on:click="state = state.filter(id => id != {{ $tag->id }})"
+                >
+                    {{ $tag->value }}
+                </x-filament::badge>
             @endforeach
         </div>
     </div>
