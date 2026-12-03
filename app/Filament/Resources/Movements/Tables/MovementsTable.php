@@ -61,6 +61,7 @@ class MovementsTable
                     RestoreBulkAction::make(),
                 ]),
             ])
+            ->recordUrl(false)
             ->summaries(
                 pageCondition: false,
             )
