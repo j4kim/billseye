@@ -1,0 +1,63 @@
+<?php
+
+namespace App\Filament\Resources\Movements\Tables;
+
+use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteBulkAction;
+use Filament\Actions\EditAction;
+use Filament\Actions\ForceDeleteBulkAction;
+use Filament\Actions\RestoreBulkAction;
+use Filament\Actions\ViewAction;
+use Filament\Support\Colors\Color;
+use Filament\Support\Enums\TextSize;
+use Filament\Tables\Columns\Summarizers\Sum;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\TrashedFilter;
+use Filament\Tables\Table;
+
+class MovementsTable
+{
+    public static function configure(Table $table): Table
+    {
+        return $table
+            ->columns([
+                TextColumn::make('date')
+                    ->date('d.m.y')
+                    ->sortable(),
+                TextColumn::make('text')
+                    ->wrap()
+                    ->size(TextSize::ExtraSmall)
+                    ->searchable(),
+                TextColumn::make('credit')
+                    ->numeric(2)
+                    ->alignEnd()
+                    ->sortable()
+                    ->color(Color::Blue)
+                    ->summarize(Sum::make()),
+                TextColumn::make('debit')
+                    ->numeric(2)
+                    ->alignEnd()
+                    ->sortable()
+                    ->color(Color::Red)
+                    ->summarize(Sum::make()),
+            ])
+            ->defaultSort('date', 'desc')
+            ->filters([
+                TrashedFilter::make(),
+            ])
+            ->recordActions([
+                ViewAction::make(),
+            ])
+            ->toolbarActions([
+                BulkActionGroup::make([
+                    DeleteBulkAction::make(),
+                    ForceDeleteBulkAction::make(),
+                    RestoreBulkAction::make(),
+                ]),
+            ])
+            ->summaries(
+                pageCondition: false,
+            )
+            ->paginated([10, 50, 200]);
+    }
+}
