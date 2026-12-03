@@ -58,10 +58,12 @@ class MovementsTable
                             ->schema([
                                 TagPicker::make('tag_ids')
                                     ->afterStateHydrated(function (TagPicker $component, Movement $record) {
-                                        $component->state($record->tags()->pluck('tags.id'));
+                                        $component->state($record->tags()->pluck('tags.id')->toArray());
                                     })
                             ])
-                            ->action(function (Movement $record) {})
+                            ->action(function (array $data, Movement $record) {
+                                $record->tags()->sync($data['tag_ids']);
+                            })
                     ),
             ])
             ->defaultSort('date', 'desc')
