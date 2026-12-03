@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Movements\Tables;
 
+use App\Models\Tag;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -40,6 +41,10 @@ class MovementsTable
                     ->sortable()
                     ->color(Color::Red)
                     ->summarize(Sum::make()),
+                TextColumn::make('tags.value')
+                    ->badge()
+                    ->wrap()
+                    ->color(fn(Tag $relatedRecord) => $relatedRecord->colorName),
             ])
             ->defaultSort('date', 'desc')
             ->filters([
