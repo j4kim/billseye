@@ -39,7 +39,7 @@ class InvoicesTable
                     ->sortable()
                     ->money(fn(Invoice $incoice) => $incoice->currency)
                     ->alignEnd()
-                    ->summarize(Sum::make()),
+                    ->summarize(Sum::make()->money('CHF')),
                 TextColumn::make('state')
                     ->badge()
                     ->searchable(),
