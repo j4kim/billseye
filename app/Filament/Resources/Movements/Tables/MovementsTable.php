@@ -50,23 +50,25 @@ class MovementsTable
                 TextColumn::make('tags.value')
                     ->badge()
                     ->wrap()
-                    ->color(fn(Tag $relatedRecord) => $relatedRecord->colorName),
+                    ->color(fn(Tag $relatedRecord) => $relatedRecord->colorName)
+                    ->action(
+                        EditAction::make('tags')
+                            ->label('tags')
+                            ->accessSelectedRecords()
+                            ->schema([
+                                TagPicker::make('tag_ids')
+                                    ->afterStateHydrated(function (TagPicker $component, Movement $record) {
+                                        $component->state($record->tags()->pluck('tags.id'));
+                                    })
+                            ])
+                            ->action(function (Movement $record) {})
+                    ),
             ])
             ->defaultSort('date', 'desc')
             ->filters([
                 TrashedFilter::make(),
             ])
             ->recordActions([
-                EditAction::make('tags')
-                    ->label('tags')
-                    ->accessSelectedRecords()
-                    ->schema([
-                        TagPicker::make('tag_ids')
-                            ->afterStateHydrated(function (TagPicker $component, Movement $record) {
-                                $component->state($record->tags()->pluck('tags.id'));
-                            })
-                    ])
-                    ->action(function (Movement $record) {}),
                 ViewAction::make(),
             ])
             ->toolbarActions([
