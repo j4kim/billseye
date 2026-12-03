@@ -20,4 +20,9 @@ class Movement extends Model
     {
         return $this->belongsToMany(Tag::class);
     }
+
+    public function invoice(): BelongsTo
+    {
+        return $this->belongsTo(Invoice::class);
+    }
 }

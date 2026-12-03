@@ -26,6 +26,7 @@ class LinkMovementsToInvoices extends Command
                 $this->info("Fond " . str("movement")->plural($relatedMovements->count(), true) . " related");
                 foreach ($relatedMovements as $m) {
                     $this->comment(collect([$m->id, $m->date, $m->text])->join(' | '));
+                    $m->invoice()->associate($invoice)->save();
                 }
             }
         }
