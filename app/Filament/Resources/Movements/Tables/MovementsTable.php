@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Movements\Tables;
 
+use App\Filament\Forms\Components\TagPicker;
 use App\Models\Movement;
 use App\Models\Tag;
 use Filament\Actions\BulkActionGroup;
@@ -60,11 +61,7 @@ class MovementsTable
                     ->label('tags')
                     ->accessSelectedRecords()
                     ->schema([
-                        ToggleButtons::make('tags')
-                            ->multiple()
-                            ->inline()
-                            ->options(Tag::pluck('value', 'id'))
-                            ->colors(fn() => Tag::all()->pluck('colorName', 'id')),
+                        TagPicker::make('tags')
                     ])
                     ->action(function (Movement $record) {}),
                 ViewAction::make(),
