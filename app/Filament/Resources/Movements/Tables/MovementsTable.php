@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Movements\Tables;
 
+use App\Models\Movement;
 use App\Models\Tag;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
@@ -9,6 +10,7 @@ use Filament\Actions\EditAction;
 use Filament\Actions\ForceDeleteBulkAction;
 use Filament\Actions\RestoreBulkAction;
 use Filament\Actions\ViewAction;
+use Filament\Forms\Components\ToggleButtons;
 use Filament\Support\Colors\Color;
 use Filament\Support\Enums\TextSize;
 use Filament\Tables\Columns\Summarizers\Sum;
@@ -54,6 +56,17 @@ class MovementsTable
                 TrashedFilter::make(),
             ])
             ->recordActions([
+                EditAction::make('tags')
+                    ->label('tags')
+                    ->accessSelectedRecords()
+                    ->schema([
+                        ToggleButtons::make('tags')
+                            ->multiple()
+                            ->inline()
+                            ->options(Tag::pluck('value', 'id'))
+                            ->colors(fn() => Tag::all()->pluck('colorName', 'id')),
+                    ])
+                    ->action(function (Movement $record) {}),
                 ViewAction::make(),
             ])
             ->toolbarActions([
