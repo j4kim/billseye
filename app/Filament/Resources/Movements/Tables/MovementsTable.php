@@ -11,7 +11,8 @@ use Filament\Actions\EditAction;
 use Filament\Actions\ForceDeleteBulkAction;
 use Filament\Actions\RestoreBulkAction;
 use Filament\Actions\ViewAction;
-use Filament\Forms\Components\ToggleButtons;
+use Filament\Infolists\Components\TextEntry;
+use Filament\Schemas\Components\Grid;
 use Filament\Support\Colors\Color;
 use Filament\Support\Enums\TextSize;
 use Filament\Tables\Columns\Summarizers\Sum;
@@ -54,12 +55,23 @@ class MovementsTable
                     ->action(
                         EditAction::make('tags')
                             ->label('tags')
+                            ->modalDescription(fn(Movement $record) => $record->text)
                             ->accessSelectedRecords()
                             ->schema([
+                                Grid::make(3)->schema([
+                                    TextEntry::make('date')
+                                        ->date('d.m.Y'),
+                                    TextEntry::make('debit')
+                                        ->numeric(2, decimalSeparator: '.', thousandsSeparator: "'"),
+                                    TextEntry::make('credit')
+                                        ->numeric(2, decimalSeparator: '.', thousandsSeparator: "'"),
+                                ]),
                                 TagPicker::make('tag_ids')
+                                    ->label("Tags")
                                     ->afterStateHydrated(function (TagPicker $component, Movement $record) {
                                         $component->state($record->tags()->pluck('tags.id')->toArray());
                                     })
+                                    ->columnSpanFull()
                             ])
                             ->action(function (array $data, Movement $record) {
                                 $record->tags()->sync($data['tag_ids']);
