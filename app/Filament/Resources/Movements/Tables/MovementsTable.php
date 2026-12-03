@@ -61,7 +61,10 @@ class MovementsTable
                     ->label('tags')
                     ->accessSelectedRecords()
                     ->schema([
-                        TagPicker::make('tags')
+                        TagPicker::make('tag_ids')
+                            ->afterStateHydrated(function (TagPicker $component, Movement $record) {
+                                $component->state($record->tags()->pluck('tags.id'));
+                            })
                     ])
                     ->action(function (Movement $record) {}),
                 ViewAction::make(),
