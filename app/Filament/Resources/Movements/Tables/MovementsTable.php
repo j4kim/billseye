@@ -33,7 +33,8 @@ class MovementsTable
                 TextColumn::make('text')
                     ->wrap()
                     ->size(TextSize::ExtraSmall)
-                    ->searchable(),
+                    ->searchable()
+                    ->description(fn(Movement $record): string => $record->comment),
                 TextColumn::make('creditdebit')
                     ->label('Amount')
                     ->alignEnd()
@@ -52,13 +53,14 @@ class MovementsTable
                             ->modalDescription(fn(Movement $record) => $record->text)
                             ->accessSelectedRecords()
                             ->schema([
-                                Grid::make(3)->schema([
+                                Grid::make(4)->schema([
                                     TextEntry::make('date')
                                         ->date('d.m.Y'),
                                     TextEntry::make('debit')
                                         ->numeric(2, decimalSeparator: '.', thousandsSeparator: "'"),
                                     TextEntry::make('credit')
                                         ->numeric(2, decimalSeparator: '.', thousandsSeparator: "'"),
+                                    TextEntry::make('comment'),
                                 ]),
                                 TagPicker::make('tag_ids')
                                     ->label("Tags")
@@ -73,6 +75,7 @@ class MovementsTable
                     ),
             ])
             ->defaultSort('date', 'desc')
+            ->searchable(['comment'])
             ->filters([
                 TrashedFilter::make(),
             ])
