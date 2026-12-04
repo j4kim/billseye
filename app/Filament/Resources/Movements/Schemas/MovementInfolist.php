@@ -2,15 +2,12 @@
 
 namespace App\Filament\Resources\Movements\Schemas;
 
-use App\Filament\Forms\Components\TagPicker;
+use App\Filament\Resources\Movements\Actions\EditTagsAction;
 use App\Models\Movement;
 use App\Models\Tag;
 use App\Tools\Ui;
-use Filament\Actions\EditAction;
 use Filament\Infolists\Components\TextEntry;
-use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Schema;
-use Filament\Support\Icons\Heroicon;
 
 class MovementInfolist
 {
@@ -32,31 +29,7 @@ class MovementInfolist
                     ->badge()
                     ->color(fn(Tag $relatedRecord) => $relatedRecord->colorName)
                     ->belowContent(
-                        EditAction::make('edit-tags')
-                            ->label("")
-                            ->icon(Heroicon::PencilSquare)
-                            ->modalDescription(fn(Movement $record) => $record->text)
-                            ->schema([
-                                Grid::make(4)->schema([
-                                    TextEntry::make('date')
-                                        ->date('d.m.Y'),
-                                    TextEntry::make('debit')
-                                        ->numeric(2, decimalSeparator: '.', thousandsSeparator: "'"),
-                                    TextEntry::make('credit')
-                                        ->numeric(2, decimalSeparator: '.', thousandsSeparator: "'"),
-                                    TextEntry::make('comment'),
-                                ]),
-                                TagPicker::make('tag_ids')
-                                    ->label("Tags")
-                                    ->tags(Tag::all())
-                                    ->afterStateHydrated(function (TagPicker $component, Movement $record) {
-                                        $component->state($record->tags()->pluck('tags.id')->toArray());
-                                    })
-                                    ->columnSpanFull()
-                            ])
-                            ->action(function (array $data, Movement $record) {
-                                $record->tags()->sync($data['tag_ids']);
-                            })
+                        EditTagsAction::make()->label(""),
                     ),
                 TextEntry::make('text')->columnSpanFull(),
                 TextEntry::make('credit')->numeric()->money('CHF'),

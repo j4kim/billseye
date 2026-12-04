@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Movements\Tables;
 
 use App\Filament\Forms\Components\TagPicker;
+use App\Filament\Resources\Movements\Actions\EditTagsAction;
 use App\Models\Movement;
 use App\Models\Tag;
 use Carbon\Carbon;
@@ -16,8 +17,6 @@ use Filament\Actions\RestoreBulkAction;
 use Filament\Actions\ViewAction;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\TextInput;
-use Filament\Infolists\Components\TextEntry;
-use Filament\Schemas\Components\Grid;
 use Filament\Support\Colors\Color;
 use Filament\Support\Enums\TextSize;
 use Filament\Support\Enums\Width;
@@ -60,30 +59,7 @@ class MovementsTable
                     ->wrap()
                     ->color(fn(Tag $relatedRecord) => $relatedRecord->colorName)
                     ->action(
-                        EditAction::make('tags')
-                            ->label('tags')
-                            ->modalDescription(fn(Movement $record) => $record->text)
-                            ->schema([
-                                Grid::make(4)->schema([
-                                    TextEntry::make('date')
-                                        ->date('d.m.Y'),
-                                    TextEntry::make('debit')
-                                        ->numeric(2, decimalSeparator: '.', thousandsSeparator: "'"),
-                                    TextEntry::make('credit')
-                                        ->numeric(2, decimalSeparator: '.', thousandsSeparator: "'"),
-                                    TextEntry::make('comment'),
-                                ]),
-                                TagPicker::make('tag_ids')
-                                    ->label("Tags")
-                                    ->tags(Tag::all())
-                                    ->afterStateHydrated(function (TagPicker $component, Movement $record) {
-                                        $component->state($record->tags()->pluck('tags.id')->toArray());
-                                    })
-                                    ->columnSpanFull()
-                            ])
-                            ->action(function (array $data, Movement $record) {
-                                $record->tags()->sync($data['tag_ids']);
-                            })
+                        EditTagsAction::make(),
                     ),
             ])
             ->defaultSort('date', 'desc')
