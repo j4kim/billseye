@@ -43,6 +43,10 @@ class InvoicesTable
                 TextColumn::make('state')
                     ->badge()
                     ->searchable(),
+                TextColumn::make('movements_count')
+                    ->label("Mvmnts")
+                    ->counts('movements')
+                    ->sortable()
             ])
             ->defaultSort('id', 'desc')
             ->filters([

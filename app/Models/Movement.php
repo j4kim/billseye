@@ -12,6 +12,13 @@ class Movement extends Model
 {
     use SoftDeletes;
 
+    protected function casts(): array
+    {
+        return [
+            'date' => 'date',
+        ];
+    }
+
     public function bankExport(): BelongsTo
     {
         return $this->belongsTo(BankExport::class);

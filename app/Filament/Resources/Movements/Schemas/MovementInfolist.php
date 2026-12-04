@@ -14,7 +14,6 @@ use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Schema;
 use Filament\Support\Enums\Width;
 use Filament\Support\Icons\Heroicon;
-use Symfony\Polyfill\Intl\Icu\Exception\MethodArgumentValueNotImplementedException;
 
 class MovementInfolist
 {
