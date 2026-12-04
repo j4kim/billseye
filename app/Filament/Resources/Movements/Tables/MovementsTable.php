@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Movements\Tables;
 use App\Filament\Forms\Components\TagPicker;
 use App\Models\Movement;
 use App\Models\Tag;
+use Carbon\Carbon;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkAction;
 use Filament\Actions\BulkActionGroup;
@@ -13,6 +14,7 @@ use Filament\Actions\EditAction;
 use Filament\Actions\ForceDeleteBulkAction;
 use Filament\Actions\RestoreBulkAction;
 use Filament\Actions\ViewAction;
+use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\TextInput;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Grid;
@@ -22,6 +24,7 @@ use Filament\Support\Enums\Width;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\Summarizers\Sum;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\Filter;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
@@ -96,9 +99,46 @@ class MovementsTable
                         false: fn(Builder $query) => $query->whereNotNull('debit'),
                         blank: fn(Builder $query) => $query,
                     ),
+                Filter::make('date_from')
+                    ->form([
+                        DatePicker::make('date_from'),
+                    ])
+                    ->query(function (Builder $query, array $data): Builder {
+                        return $query
+                            ->when(
+                                $data['date_from'],
+                                fn(Builder $query, $date): Builder => $query->whereDate('date', '>=', $date),
+                            );
+                    })
+                    ->indicateUsing(function (array $data): ?string {
+                        if (! $data['date_from']) {
+                            return null;
+                        }
+
+                        return 'From ' . Carbon::parse($data['date_from'])->format('d.m.y');
+                    }),
+                Filter::make('date_to')
+                    ->form([
+                        DatePicker::make('date_to'),
+                    ])
+                    ->query(function (Builder $query, array $data): Builder {
+                        return $query
+                            ->when(
+                                $data['date_to'],
+                                fn(Builder $query, $date): Builder => $query->whereDate('date', '<=', $date),
+                            );
+                    })
+                    ->indicateUsing(function (array $data): ?string {
+                        if (! $data['date_to']) {
+                            return null;
+                        }
+
+                        return 'To ' . Carbon::parse($data['date_to'])->format('d.m.y');
+                    }),
                 TrashedFilter::make(),
             ])
             ->deferFilters(false)
+            ->persistFiltersInSession()
             ->recordActions([
                 ActionGroup::make([
                     ViewAction::make(),
