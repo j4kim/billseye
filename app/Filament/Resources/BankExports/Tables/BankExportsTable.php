@@ -26,7 +26,12 @@ class BankExportsTable
                     ->sortable(),
                 TextColumn::make('type')
                     ->searchable(),
+                TextColumn::make('movements_count')
+                    ->label("Mvmnts")
+                    ->counts('movements')
+                    ->sortable()
             ])
+            ->defaultSort('created_at', 'desc')
             ->filters([
                 //
             ])

@@ -5,6 +5,7 @@ namespace App\Filament\Resources\BankExports;
 use App\Filament\Resources\BankExports\Pages\CreateBankExport;
 use App\Filament\Resources\BankExports\Pages\ListBankExports;
 use App\Filament\Resources\BankExports\Pages\ViewBankExport;
+use App\Filament\Resources\BankExports\RelationManagers\MovementsRelationManager;
 use App\Filament\Resources\BankExports\Schemas\BankExportInfolist;
 use App\Filament\Resources\BankExports\Tables\BankExportsTable;
 use App\Models\BankExport;
@@ -37,7 +38,7 @@ class BankExportResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
+            MovementsRelationManager::class,
         ];
     }
 
