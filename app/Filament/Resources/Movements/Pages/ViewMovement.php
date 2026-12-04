@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Movements\Pages;
 
 use App\Filament\Resources\Movements\MovementResource;
+use Filament\Actions\EditAction;
 use Filament\Resources\Pages\ViewRecord;
 
 class ViewMovement extends ViewRecord
@@ -11,6 +12,8 @@ class ViewMovement extends ViewRecord
 
     protected function getHeaderActions(): array
     {
-        return [];
+        return [
+            EditAction::make(),
+        ];
     }
 }

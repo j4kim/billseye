@@ -2,8 +2,10 @@
 
 namespace App\Filament\Resources\Movements;
 
+use App\Filament\Resources\Movements\Pages\EditMovement;
 use App\Filament\Resources\Movements\Pages\ListMovements;
 use App\Filament\Resources\Movements\Pages\ViewMovement;
+use App\Filament\Resources\Movements\Schemas\MovementForm;
 use App\Filament\Resources\Movements\Schemas\MovementInfolist;
 use App\Filament\Resources\Movements\Tables\MovementsTable;
 use App\Models\Movement;
@@ -24,6 +26,11 @@ class MovementResource extends Resource
     protected static ?string $recordTitleAttribute = 'id';
 
     protected static ?int $navigationSort = 10;
+
+    public static function form(Schema $schema): Schema
+    {
+        return MovementForm::configure($schema);
+    }
 
     public static function infolist(Schema $schema): Schema
     {
@@ -47,6 +54,7 @@ class MovementResource extends Resource
         return [
             'index' => ListMovements::route('/'),
             'view' => ViewMovement::route('/{record}'),
+            'edit' => EditMovement::route('/{record}/edit'),
         ];
     }
 
