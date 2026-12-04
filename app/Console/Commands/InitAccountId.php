@@ -19,7 +19,7 @@ class InitAccountId extends Command
     public function handle()
     {
         BankExport::whereNull('account_id')->update(['account_id' => 1]);
-        Movement::whereNull('account_id')->update(['account_id' => 1]);
+        Movement::whereNull('account_id')->withTrashed()->update(['account_id' => 1]);
         Tag::whereNull('account_id')->update(['account_id' => 1]);
     }
 }
