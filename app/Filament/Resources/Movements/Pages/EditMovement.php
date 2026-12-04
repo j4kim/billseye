@@ -13,6 +13,11 @@ class EditMovement extends EditRecord
 {
     protected static string $resource = MovementResource::class;
 
+    protected function getRedirectUrl(): string
+    {
+        return $this->previousUrl ?? $this->getResource()::getUrl('view', ['record' => $this->getRecord()]);
+    }
+
     protected function getHeaderActions(): array
     {
         return [

@@ -2,10 +2,11 @@
 
 namespace App\Filament\Resources\Movements\Schemas;
 
+use App\Filament\Resources\Invoices\Tables\InvoicesTable;
 use Filament\Forms\Components\DatePicker;
-use Filament\Forms\Components\Select;
+use Filament\Forms\Components\ModalTableSelect;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Textarea;
+use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Schema;
 
 class MovementForm
@@ -14,26 +15,15 @@ class MovementForm
     {
         return $schema
             ->components([
-                Select::make('bank_export_id')
-                    ->relationship('bankExport', 'id'),
-                DatePicker::make('date')
-                    ->required(),
-                TextInput::make('type'),
-                TextInput::make('text')
-                    ->required(),
-                TextInput::make('credit')
-                    ->numeric(),
-                TextInput::make('debit')
-                    ->numeric(),
-                Textarea::make('comment')
-                    ->columnSpanFull(),
-                TextInput::make('account_balance')
-                    ->numeric(),
-                DatePicker::make('transaction_date'),
-                TextInput::make('traffic_export_id')
-                    ->numeric(),
-                Select::make('invoice_id')
-                    ->relationship('invoice', 'id'),
+                DatePicker::make('date')->required(),
+                // todo: tags
+                TextEntry::make('text')->columnSpanFull(),
+                TextEntry::make('credit')->numeric()->money('CHF'),
+                TextEntry::make('debit')->numeric()->money('CHF'),
+                TextInput::make('comment'),
+                ModalTableSelect::make('invoice_id')
+                    ->relationship('invoice', 'subject')
+                    ->tableConfiguration(InvoicesTable::class)
             ]);
     }
 }

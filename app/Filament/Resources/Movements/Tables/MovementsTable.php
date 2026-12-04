@@ -12,6 +12,7 @@ use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkAction;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
+use Filament\Actions\EditAction;
 use Filament\Actions\ForceDeleteBulkAction;
 use Filament\Actions\RestoreBulkAction;
 use Filament\Actions\ViewAction;
@@ -123,6 +124,7 @@ class MovementsTable
             ->recordActions([
                 ActionGroup::make([
                     ViewAction::make(),
+                    EditAction::make(),
                     Action::make('edit-comment')
                         ->label('Comment')
                         ->icon(Heroicon::PencilSquare)
