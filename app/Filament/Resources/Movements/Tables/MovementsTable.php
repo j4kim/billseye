@@ -25,6 +25,7 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\Summarizers\Sum;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\Filter;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
@@ -89,6 +90,11 @@ class MovementsTable
             ->defaultSort('date', 'desc')
             ->searchable(['comment'])
             ->filters([
+                SelectFilter::make('tags')
+                    ->multiple()
+                    ->relationship('tags', 'value', hasEmptyOption: true)
+                    ->searchable()
+                    ->preload(),
                 TernaryFilter::make('creditdebit')
                     ->label('Credit/Debit')
                     ->placeholder('All')
