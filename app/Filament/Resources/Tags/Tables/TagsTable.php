@@ -23,14 +23,18 @@ class TagsTable
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('group')
-                    ->searchable(),
+                    ->searchable()
+                    ->sortable(),
                 TextColumn::make('value')
-                    ->searchable(),
+                    ->searchable()
+                    ->sortable(),
                 ColorColumn::make('color'),
             ])
+            ->defaultSort('value')
             ->filters([
                 //
             ])
+            ->paginated(false)
             ->recordActions([
                 EditAction::make(),
             ])
