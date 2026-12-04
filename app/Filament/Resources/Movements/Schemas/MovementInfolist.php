@@ -2,7 +2,9 @@
 
 namespace App\Filament\Resources\Movements\Schemas;
 
+use App\Filament\Resources\Invoices\InvoiceResource;
 use App\Filament\Resources\Movements\Actions\EditTagsAction;
+use App\Models\Invoice;
 use App\Models\Movement;
 use App\Models\Tag;
 use App\Tools\Ui;
@@ -12,6 +14,7 @@ use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Schema;
 use Filament\Support\Enums\Width;
 use Filament\Support\Icons\Heroicon;
+use Symfony\Polyfill\Intl\Icu\Exception\MethodArgumentValueNotImplementedException;
 
 class MovementInfolist
 {
@@ -51,8 +54,11 @@ class MovementInfolist
                     ),
                 TextEntry::make('transaction_date')
                     ->date("d.m.Y"),
-                TextEntry::make('invoice.id')
-                    ->label('Invoice'),
+                TextEntry::make('invoice')
+                    ->visible(fn(Movement $movement) => $movement->invoice_id)
+                    ->formatStateUsing(fn(Invoice $state) => collect([$state->id, $state->customer->name, $state->subject])->join(' | '))
+                    ->url(fn(Invoice $state): string => InvoiceResource::getUrl('view', ['record' => $state]))
+                    ->color('primary'),
             ]);
     }
 }
