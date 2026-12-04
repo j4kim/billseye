@@ -25,6 +25,7 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
 use Illuminate\Support\Collection;
+use Livewire\Component;
 
 class MovementsTable
 {
@@ -109,7 +110,31 @@ class MovementsTable
                                 ->columnSpanFull()
                         ])
                         ->action(function (array $data, Collection $records) {
-                            $records->each(fn(Movement $movement) => $movement->tags()->syncWithoutDetaching($data['tag_ids']));
+                            $records->each(
+                                fn(Movement $movement) =>
+                                $movement->tags()->syncWithoutDetaching($data['tag_ids'])
+                            );
+                        }),
+                    BulkAction::make('remove-tags')
+                        ->color('primary')
+                        ->icon(Heroicon::Minus)
+                        ->schema([
+                            TagPicker::make('tag_ids')
+                                ->label("Tags")
+                                ->tags(function (Component $livewire) {
+                                    $records = $livewire->getSelectedTableRecords();
+                                    return $records->load('tags')
+                                        ->flatMap->tags
+                                        ->unique('id')
+                                        ->values();
+                                })
+                                ->columnSpanFull()
+                        ])
+                        ->action(function (array $data, Collection $records) {
+                            $records->each(
+                                fn(Movement $movement) =>
+                                $movement->tags()->detach($data['tag_ids'])
+                            );
                         }),
                     DeleteBulkAction::make(),
                     ForceDeleteBulkAction::make(),
