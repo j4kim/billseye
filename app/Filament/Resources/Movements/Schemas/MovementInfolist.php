@@ -3,12 +3,14 @@
 namespace App\Filament\Resources\Movements\Schemas;
 
 use App\Filament\Resources\Invoices\InvoiceResource;
+use App\Filament\Resources\Invoices\Tables\InvoicesTable;
 use App\Filament\Resources\Movements\Actions\EditTagsAction;
 use App\Models\Invoice;
 use App\Models\Movement;
 use App\Models\Tag;
 use App\Tools\Ui;
 use Filament\Actions\EditAction;
+use Filament\Forms\Components\ModalTableSelect;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Infolists\Components\TextEntry;
@@ -63,13 +65,9 @@ class MovementInfolist
                             ->modalWidth(Width::ExtraLarge)
                             ->schema(
                                 [
-                                    Select::make('invoice_id')
+                                    ModalTableSelect::make('invoice_id')
                                         ->relationship('invoice', 'subject')
-                                        ->getOptionLabelFromRecordUsing(
-                                            fn(Invoice $record) => "{$record->date->format('d.m.y')} | {$record->customer->name} | {$record->subject} | {$record->amount}"
-                                        )
-                                        ->searchable()
-                                        ->preload(),
+                                        ->tableConfiguration(InvoicesTable::class)
                                 ]
                             )
                     ),
