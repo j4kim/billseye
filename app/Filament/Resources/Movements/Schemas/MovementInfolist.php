@@ -9,6 +9,7 @@ use App\Models\Movement;
 use App\Models\Tag;
 use App\Tools\Ui;
 use Filament\Actions\EditAction;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Schema;
@@ -54,10 +55,24 @@ class MovementInfolist
                 TextEntry::make('transaction_date')
                     ->date("d.m.Y"),
                 TextEntry::make('invoice')
-                    ->visible(fn(Movement $movement) => $movement->invoice_id)
                     ->formatStateUsing(fn(Invoice $state) => collect([$state->id, $state->customer->name, $state->subject])->join(' | '))
                     ->url(fn(Invoice $state): string => InvoiceResource::getUrl('view', ['record' => $state]))
-                    ->color('primary'),
+                    ->color('primary')
+                    ->belowContent(
+                        EditAction::make('associate-invoice')
+                            ->modalWidth(Width::ExtraLarge)
+                            ->schema(
+                                [
+                                    Select::make('invoice_id')
+                                        ->relationship('invoice', 'subject')
+                                        ->getOptionLabelFromRecordUsing(
+                                            fn(Invoice $record) => "{$record->date->format('d.m.y')} | {$record->customer->name} | {$record->subject} | {$record->amount}"
+                                        )
+                                        ->searchable()
+                                        ->preload(),
+                                ]
+                            )
+                    ),
             ]);
     }
 }

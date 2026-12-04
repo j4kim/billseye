@@ -32,7 +32,6 @@ class InvoiceInfolist
                 TextEntry::make('state')->badge(),
                 TextEntry::make('paid_at')->date('d.m.Y')->placeholder('-'),
                 TextEntry::make('movements')
-                    ->visible(fn(Invoice $record) => $record->movements->isNotEmpty())
                     ->formatStateUsing(fn(Movement $state) => collect([$state->id, $state->date->format('d.m.Y'), $state->creditdebit])->join(' | '))
                     ->url(fn(Movement $state): string => MovementResource::getUrl('view', ['record' => $state]))
                     ->color('primary')
