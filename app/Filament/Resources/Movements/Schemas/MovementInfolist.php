@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Movements\Schemas;
 
 use App\Models\Movement;
+use App\Tools\Ui;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Schema;
 
@@ -12,44 +13,23 @@ class MovementInfolist
     {
         return $schema
             ->components([
-                TextEntry::make('created_at')
-                    ->dateTime()
-                    ->placeholder('-'),
-                TextEntry::make('updated_at')
-                    ->dateTime()
-                    ->placeholder('-'),
-                TextEntry::make('deleted_at')
-                    ->dateTime()
-                    ->visible(fn (Movement $record): bool => $record->trashed()),
-                TextEntry::make('bankExport.id')
-                    ->label('Bank export')
-                    ->placeholder('-'),
+                Ui::systemSection([
+                    TextEntry::make('bankExport.id')
+                        ->label('Bank export'),
+                    TextEntry::make('deleted_at')
+                        ->dateTime()
+                        ->visible(fn(Movement $record): bool => $record->trashed()),
+                ])->columns(4),
                 TextEntry::make('date')
-                    ->date(),
-                TextEntry::make('type')
-                    ->placeholder('-'),
+                    ->date("d.m.Y"),
                 TextEntry::make('text'),
-                TextEntry::make('credit')
-                    ->numeric()
-                    ->placeholder('-'),
-                TextEntry::make('debit')
-                    ->numeric()
-                    ->placeholder('-'),
-                TextEntry::make('comment')
-                    ->placeholder('-')
-                    ->columnSpanFull(),
-                TextEntry::make('account_balance')
-                    ->numeric()
-                    ->placeholder('-'),
+                TextEntry::make('credit')->numeric()->money('CHF'),
+                TextEntry::make('debit')->numeric()->money('CHF'),
+                TextEntry::make('comment'),
                 TextEntry::make('transaction_date')
-                    ->date()
-                    ->placeholder('-'),
-                TextEntry::make('traffic_export_id')
-                    ->numeric()
-                    ->placeholder('-'),
+                    ->date("d.m.Y"),
                 TextEntry::make('invoice.id')
-                    ->label('Invoice')
-                    ->placeholder('-'),
+                    ->label('Invoice'),
             ]);
     }
 }
