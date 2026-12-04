@@ -2,8 +2,10 @@
 
 namespace App\Filament\Resources\Movements\Schemas;
 
+use App\Filament\Resources\BankExports\BankExportResource;
 use App\Filament\Resources\Invoices\InvoiceResource;
 use App\Filament\Resources\Movements\Actions\EditTagsAction;
+use App\Models\BankExport;
 use App\Models\Invoice;
 use App\Models\Movement;
 use App\Models\Tag;
@@ -18,8 +20,10 @@ class MovementInfolist
         return $schema
             ->components([
                 Ui::systemSection([
-                    TextEntry::make('bankExport.id')
-                        ->label('Bank export'),
+                    TextEntry::make('bankExport')
+                        ->formatStateUsing(fn(BankExport $state) => $state->id)
+                        ->url(fn(BankExport $state): string => BankExportResource::getUrl('view', ['record' => $state]))
+                        ->color('primary'),
                     TextEntry::make('deleted_at')
                         ->dateTime()
                         ->visible(fn(Movement $record): bool => $record->trashed()),
