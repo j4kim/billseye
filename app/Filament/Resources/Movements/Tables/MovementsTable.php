@@ -121,6 +121,7 @@ class MovementsTable
                         ->schema([
                             TagPicker::make('tag_ids')
                                 ->label("Tags")
+                                ->selectedLabel("To be removed")
                                 ->tags(function (Component $livewire) {
                                     $records = $livewire->getSelectedTableRecords();
                                     return $records->load('tags')

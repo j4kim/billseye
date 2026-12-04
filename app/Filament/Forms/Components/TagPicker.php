@@ -10,7 +10,8 @@ class TagPicker extends Field
 {
     protected string $view = 'filament.forms.components.tag-picker';
 
-    public Collection | Closure $tags;
+    protected Collection | Closure $tags;
+    protected string $selectedLabel = "Selected";
 
     protected function setUp(): void
     {
@@ -29,5 +30,17 @@ class TagPicker extends Field
     public function getTags(): Collection
     {
         return $this->evaluate($this->tags);
+    }
+
+    public function selectedLabel(string $selectedLabel): static
+    {
+        $this->selectedLabel = $selectedLabel;
+
+        return $this;
+    }
+
+    public function getSelectedLabel(): string
+    {
+        return $this->selectedLabel;
     }
 }

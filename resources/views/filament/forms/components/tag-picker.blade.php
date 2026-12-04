@@ -16,7 +16,7 @@
                 </x-filament::badge>
             @endforeach
         </div>
-        <div style="margin: 16px 0 8px">Selected</div>
+        <div style="margin: 16px 0 8px">{{ $getSelectedLabel() }}</div>
         <div style="display:flex; flex-wrap:wrap; gap:4px; min-height:24px">
             @foreach ($getTags() as $tag)
                 <x-filament::badge
