@@ -69,6 +69,7 @@ class MovementsTable
                                 ]),
                                 TagPicker::make('tag_ids')
                                     ->label("Tags")
+                                    ->tags(Tag::all())
                                     ->afterStateHydrated(function (TagPicker $component, Movement $record) {
                                         $component->state($record->tags()->pluck('tags.id')->toArray());
                                     })
@@ -104,6 +105,7 @@ class MovementsTable
                         ->schema([
                             TagPicker::make('tag_ids')
                                 ->label("Tags")
+                                ->tags(Tag::all())
                                 ->columnSpanFull()
                         ])
                         ->action(function (array $data, Collection $records) {
