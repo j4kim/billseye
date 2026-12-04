@@ -63,7 +63,6 @@ class MovementsTable
                         EditAction::make('tags')
                             ->label('tags')
                             ->modalDescription(fn(Movement $record) => $record->text)
-                            ->accessSelectedRecords()
                             ->schema([
                                 Grid::make(4)->schema([
                                     TextEntry::make('date')
