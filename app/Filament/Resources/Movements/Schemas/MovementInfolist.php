@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Movements\Schemas;
 
 use App\Models\Movement;
+use App\Models\Tag;
 use App\Tools\Ui;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Schema;
@@ -22,7 +23,11 @@ class MovementInfolist
                 ])->columns(4),
                 TextEntry::make('date')
                     ->date("d.m.Y"),
-                TextEntry::make('text'),
+                TextEntry::make('tags.value')
+                    ->label("Tags")
+                    ->badge()
+                    ->color(fn(Tag $relatedRecord) => $relatedRecord->colorName),
+                TextEntry::make('text')->columnSpanFull(),
                 TextEntry::make('credit')->numeric()->money('CHF'),
                 TextEntry::make('debit')->numeric()->money('CHF'),
                 TextEntry::make('comment'),
