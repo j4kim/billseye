@@ -29,6 +29,12 @@ class TagsTable
                     ->searchable()
                     ->sortable(),
                 ColorColumn::make('color'),
+                TextColumn::make('movements_count')
+                    ->numeric()
+                    ->sortable()
+                    ->label("Mvmnts")
+                    ->counts('movements')
+                    ->sortable()
             ])
             ->defaultSort('value')
             ->filters([
