@@ -5,16 +5,19 @@ namespace App\Filament\Resources\Movements\Tables;
 use App\Filament\Forms\Components\TagPicker;
 use App\Models\Movement;
 use App\Models\Tag;
+use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ForceDeleteBulkAction;
 use Filament\Actions\RestoreBulkAction;
 use Filament\Actions\ViewAction;
+use Filament\Forms\Components\TextInput;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Grid;
 use Filament\Support\Colors\Color;
 use Filament\Support\Enums\TextSize;
+use Filament\Support\Enums\Width;
 use Filament\Tables\Columns\Summarizers\Sum;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\TrashedFilter;
@@ -80,7 +83,16 @@ class MovementsTable
                 TrashedFilter::make(),
             ])
             ->recordActions([
-                ViewAction::make(),
+                ActionGroup::make([
+                    ViewAction::make(),
+                    EditAction::make('edit-comment')
+                        ->label('Comment')
+                        ->modalDescription(fn(Movement $record) => $record->text)
+                        ->schema([
+                            TextInput::make('comment')
+                        ])
+                        ->modalWidth(Width::Medium)
+                ]),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
