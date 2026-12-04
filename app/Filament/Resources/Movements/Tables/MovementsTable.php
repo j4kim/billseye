@@ -6,6 +6,7 @@ use App\Filament\Forms\Components\TagPicker;
 use App\Models\Movement;
 use App\Models\Tag;
 use Filament\Actions\ActionGroup;
+use Filament\Actions\BulkAction;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -18,11 +19,12 @@ use Filament\Schemas\Components\Grid;
 use Filament\Support\Colors\Color;
 use Filament\Support\Enums\TextSize;
 use Filament\Support\Enums\Width;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\Summarizers\Sum;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Collection;
 
 class MovementsTable
 {
@@ -96,6 +98,17 @@ class MovementsTable
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
+                    BulkAction::make('add-tags')
+                        ->color('primary')
+                        ->icon(Heroicon::Tag)
+                        ->schema([
+                            TagPicker::make('tag_ids')
+                                ->label("Tags")
+                                ->columnSpanFull()
+                        ])
+                        ->action(function (array $data, Collection $records) {
+                            $records->each(fn(Movement $movement) => $movement->tags()->syncWithoutDetaching($data['tag_ids']));
+                        }),
                     DeleteBulkAction::make(),
                     ForceDeleteBulkAction::make(),
                     RestoreBulkAction::make(),
