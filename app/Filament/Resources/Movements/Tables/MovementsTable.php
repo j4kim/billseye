@@ -22,8 +22,10 @@ use Filament\Support\Enums\Width;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\Summarizers\Sum;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Livewire\Component;
 
@@ -84,8 +86,19 @@ class MovementsTable
             ->defaultSort('date', 'desc')
             ->searchable(['comment'])
             ->filters([
+                TernaryFilter::make('creditdebit')
+                    ->label('Credit/Debit')
+                    ->placeholder('All')
+                    ->trueLabel('Credit')
+                    ->falseLabel('Debit')
+                    ->queries(
+                        true: fn(Builder $query) => $query->whereNotNull('credit'),
+                        false: fn(Builder $query) => $query->whereNotNull('debit'),
+                        blank: fn(Builder $query) => $query,
+                    ),
                 TrashedFilter::make(),
             ])
+            ->deferFilters(false)
             ->recordActions([
                 ActionGroup::make([
                     ViewAction::make(),
