@@ -5,12 +5,12 @@ namespace App\Filament\Resources\Movements\Actions;
 use App\Filament\Forms\Components\TagPicker;
 use App\Models\Movement;
 use App\Models\Tag;
-use Filament\Actions\EditAction;
+use Filament\Actions\Action;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Grid;
 use Filament\Support\Icons\Heroicon;
 
-class EditTagsAction extends EditAction
+class EditTagsAction extends Action
 {
     public static function getDefaultName(): ?string
     {

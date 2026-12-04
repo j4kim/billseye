@@ -7,11 +7,11 @@ use App\Filament\Resources\Movements\Actions\EditTagsAction;
 use App\Models\Movement;
 use App\Models\Tag;
 use Carbon\Carbon;
+use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkAction;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
-use Filament\Actions\EditAction;
 use Filament\Actions\ForceDeleteBulkAction;
 use Filament\Actions\RestoreBulkAction;
 use Filament\Actions\ViewAction;
@@ -123,13 +123,22 @@ class MovementsTable
             ->recordActions([
                 ActionGroup::make([
                     ViewAction::make(),
-                    EditAction::make('edit-comment')
+                    Action::make('edit-comment')
                         ->label('Comment')
+                        ->icon(Heroicon::PencilSquare)
+                        ->color('primary')
+                        ->fillForm(fn(Movement $record): array => [
+                            'comment' => $record->comment,
+                        ])
                         ->modalDescription(fn(Movement $record) => $record->text)
                         ->schema([
                             TextInput::make('comment')
                         ])
                         ->modalWidth(Width::Medium)
+                        ->action(function (array $data, Movement $record): void {
+                            $record->comment = $data['comment'];
+                            $record->save();
+                        }),
                 ]),
             ])
             ->toolbarActions([
