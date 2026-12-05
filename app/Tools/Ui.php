@@ -9,12 +9,13 @@ use Filament\Schemas\Components\Section;
 
 class Ui
 {
-    public static function systemSection()
+    public static function systemSection(array $additionalEntries = [])
     {
         return Section::make('System')->schema([
             TextEntry::make('id'),
             TextEntry::make('created_at')->dateTime('d.m.Y H:i'),
             TextEntry::make('updated_at')->dateTime('d.m.Y H:i'),
+            ...$additionalEntries,
         ])
             ->compact()
             ->collapsed()

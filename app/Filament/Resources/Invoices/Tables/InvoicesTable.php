@@ -39,10 +39,14 @@ class InvoicesTable
                     ->sortable()
                     ->money(fn(Invoice $incoice) => $incoice->currency)
                     ->alignEnd()
-                    ->summarize(Sum::make()),
+                    ->summarize(Sum::make()->money('CHF')),
                 TextColumn::make('state')
                     ->badge()
                     ->searchable(),
+                TextColumn::make('movements_count')
+                    ->label("Mvmnts")
+                    ->counts('movements')
+                    ->sortable()
             ])
             ->defaultSort('id', 'desc')
             ->filters([

@@ -25,8 +25,9 @@ class CustomersTable
                 TextColumn::make('invoices_sum_amount')
                     ->label("Amount")
                     ->sum('invoices', 'amount')
-                    ->numeric()
-                    ->sortable(),
+                    ->sortable()
+                    ->money('CHF')
+                    ->alignEnd(),
                 TextColumn::make('invoices_max_date')
                     ->label("Last invoice")
                     ->max('invoices', 'date')
