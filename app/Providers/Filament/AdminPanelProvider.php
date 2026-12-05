@@ -20,6 +20,7 @@ use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
+use Illuminate\Support\Facades\App;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 class AdminPanelProvider extends PanelProvider
@@ -63,6 +64,7 @@ class AdminPanelProvider extends PanelProvider
 
     public function boot(): void
     {
+        if (App::runningInConsole()) return;
         foreach (Tag::all() as $tag) {
             if (!$tag->color) continue;
             FilamentColor::register([
