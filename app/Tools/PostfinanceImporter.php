@@ -3,7 +3,6 @@
 namespace App\Tools;
 
 use Carbon\Carbon;
-use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use League\Csv\Reader;
 use RuntimeException;
@@ -16,12 +15,12 @@ class PostfinanceImporter extends BaseImporter implements ImporterInterface
 
     protected string $type = "postfinance";
 
-    public function __construct(UploadedFile $file)
+    public function __construct(string $filePath)
     {
-        parent::__construct($file);
-        $stream = Storage::readStream($this->storedPath);
+        parent::__construct($filePath);
+        $stream = Storage::readStream($filePath);
         if (!is_resource($stream)) {
-            throw new RuntimeException("Unable to read uploaded file: " . $this->storedPath);
+            throw new RuntimeException("Unable to read uploaded file: " . $filePath);
         }
 
         $this->reader = Reader::fromStream($stream);
@@ -78,7 +77,7 @@ class PostfinanceImporter extends BaseImporter implements ImporterInterface
 
     public function getContent()
     {
-        return Storage::get($this->storedPath);
+        return Storage::get($this->filePath);
     }
 
     public function startDate()
